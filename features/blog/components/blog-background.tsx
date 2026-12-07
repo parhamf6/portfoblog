@@ -4,7 +4,7 @@ import PixelBlast from "@/components/PixelBlast";
 
 export default function BlogBackground() {
   return (
-    <div className="pointer-events-none fixed inset-0 z-0" aria-label="Blog background">
+    <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
       <PixelBlast
         variant="square"
         pixelSize={5}

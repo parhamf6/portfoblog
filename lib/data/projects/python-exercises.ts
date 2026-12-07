@@ -1,4 +1,5 @@
 import { ProjectData } from "@/types/project";
+import type { ProjectDataFa } from "@/types/project";
 import { Sparkle, Target, CodeSimple } from "@phosphor-icons/react";
 export const PythonExercisesData: ProjectData = {
   title: "Python Exercises",
@@ -103,4 +104,39 @@ export const PythonExercisesData: ProjectData = {
     github: "https://github.com/parhamf6/python-exercises",
     caseStudy: "/blogs/python-exercises-the-story-behind-it",
   },
+};
+
+export const PythonExercisesDataFa: ProjectDataFa = {
+  tagline:
+    "مجموعه‌ای گزیده از تمرین‌ها و راه‌حل‌های Python — شامل LeetCode، Project Euler، Quera و پروژه‌های کوچک آموزشی با ابزارهای گرافیکی Tkinter — برای تمرین و بهبود مهارت حل مسئله.",
+  duration: "در حال توسعه",
+  role: "نویسنده",
+  status: "فعال",
+
+  quickSummary: {
+    problem: {
+      title: "مسئله‌ای که حل شد",
+      detailed:
+        "یادگیری Python بدون جریان پیوسته‌ای از تمرین‌ها و پروژه‌های منظم دشوار است. پیگیری پیشرفت در منابع پراکنده (LeetCode، Project Euler، Quera، آموزش‌های آنلاین) با چالش پراکندگی همراه است و پروژه‌های کوچک آموزشی به‌راحتی از دست می‌روند.",
+    },
+    solution: {
+      title: "راه‌حل ما",
+      detailed:
+        "این مخزن تمرین‌های Python را در پوشه‌های مشخصی سازمان می‌دهد: مسائل حل‌شده از LeetCode، Project Euler و Quera؛ پروژه‌های مسیر یادگیری Python (crypto-machine، marble-trading-game، math-tutor، number-guessing-game)؛ راه‌حل‌های کتاب Big Book of Small Python Projects؛ و یک ابزار تغییر نام دسته‌جمعی فایل‌ها با regex و رابط گرافیکی Tkinter.",
+    },
+    impact: {
+      title: "نتایج به‌دست‌آمده",
+      detailed:
+        "این مخزن همزمان سندی از پیشرفت تدریجی است و مینی‌پروژه‌های قابل‌اجرایی در خود دارد که مهارت‌های عملی Python و Tkinter را نشان می‌دهند. هر پوشه README اختصاصی خودش را دارد و کل مجموعه برای هر کسی که آن را فورک کند به‌راحتی قابل پیمایش است.",
+    },
+  },
+
+  keyFeatures: [
+    "راه‌حل مسائل LeetCode، Project Euler و Quera",
+    "پروژه‌های مسیر یادگیری: crypto-machine، marble-trading-game، math-tutor، number-guessing-game",
+    "راه‌حل‌های کتاب Big Book of Small Python Projects",
+    "bulk-regex-rename: ابزار تغییر نام دسته‌جمعی فایل‌های ویدیویی با regex، CLI و رابط گرافیکی Tkinter",
+    "README اختصاصی برای هر پوشه با توضیح پروژه مربوطه",
+    "اسکریپت‌های مستقل و قابل‌اجرا با python filename.py"
+  ],
 };

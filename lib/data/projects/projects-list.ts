@@ -7,6 +7,8 @@ export const projects: Project[] = [
     title: "KavLabs",
     description:
       "An open-source security research notes platform built with Next.js, React, and MDX — tagging, syntax highlighting, and a clean reading experience for cybersecurity content.",
+    descriptionFa:
+      "یک پلتفرم متن‌باز برای یادداشت‌های تحقیقات امنیتی، ساخته‌شده با Next.js، React و MDX — با تگ‌گذاری، هایلایت سینتکس و تجربه‌ی خواندن تمیز برای محتوای امنیت سایبری.",
     image: "/thumbnails/kavlabs.png",
     tags: ["nextdotjs", "react", "mdx", "typescript", "tailwindcss"],
     type: "webapp",
@@ -20,6 +22,8 @@ export const projects: Project[] = [
     id: 2,
     title: "PortfoBlog",
     description: "A modern portfolio and blog platform built with Next.js, TypeScript, and Tailwind CSS.",
+    descriptionFa:
+      "یک پلتفرم مدرن رزومه و بلاگ، ساخته‌شده با Next.js، TypeScript و Tailwind CSS.",
     image: "/thumbnails/portfoblog.png",
     tags: ["nextdotjs", "typescript", "tailwindcss"],
     type: "webapp",
@@ -34,6 +38,8 @@ export const projects: Project[] = [
     title: "Security Playbook",
     description:
       "A structured Obsidian knowledge base for web application security and bug bounty hunting — organized by domain (Web / API / LLM) with atomic linked notes.",
+    descriptionFa:
+      "یک پایگاه دانش ساختارمند در Obsidian برای امنیت وب اپلیکیشن و شکار باگ — سازمان‌دهی‌شده بر اساس دامنه (وب / API / LLM) با یادداشت‌های اتمیک و لینک‌شده.",
     image: "/thumbnails/sec-playbook.png",
     tags: ["security", "obsidian", "bug-bounty", "web", "api", "llm"],
     type: "playbook",
@@ -48,6 +54,8 @@ export const projects: Project[] = [
     title: "Tempo",
     description:
       "A modern, minimal time tracker for Obsidian — timestamp-based in-note tracking plus a companion stats block with aggregation, charts, and a public JS API.",
+    descriptionFa:
+      "یک ردیاب زمان مدرن و مینیمال برای Obsidian — ثبت زمان درون یادداشت با مهر زمانی، به‌همراه یک بلوک آمار با تجمیع، نمودار و یک API عمومی جاوااسکریپت.",
     image: "/thumbnails/tempo.png",
     tags: ["obsidian", "typescript", "plugin", "time-tracking"],
     type: "plugin",
@@ -61,6 +69,8 @@ export const projects: Project[] = [
     title: "Excalidraw State Machine",
     description:
       "A keyframe-style animation engine for Excalidraw inside Obsidian — smooth interpolation of position, size, rotation, and color via link-triggered states.",
+    descriptionFa:
+      "یک موتور انیمیشن به سبک کی‌فریم برای Excalidraw داخل Obsidian — درون‌یابی نرم موقعیت، اندازه، چرخش و رنگ از طریق حالت‌هایی که با لینک فعال می‌شوند.",
     image: "/thumbnails/excalidraw-state-machine.png",
     tags: ["excalidraw", "obsidian", "javascript", "animation"],
     type: "other",
@@ -74,6 +84,8 @@ export const projects: Project[] = [
     title: "Python Exercises",
     description:
       "A curated collection of Python exercises and solutions — LeetCode, Project Euler, Quera, and small learning projects with Tkinter GUI tools.",
+    descriptionFa:
+      "یک مجموعه گزیده از تمرین‌ها و راه‌حل‌های پایتون — LeetCode، پروژه اوریلر، Quera و پروژه‌های کوچک آموزشی همراه با ابزارهای گرافیکی Tkinter.",
     image: "/thumbnails/python-exercises.png",
     tags: ["python", "tkinter", "leetcode", "project-euler"],
     type: "playbook",
@@ -87,6 +99,8 @@ export const projects: Project[] = [
     title: "University Course Scheduler",
     description:
       "A client-side-only React + TypeScript single-page app for planning semester schedules — CSV import, drag-and-drop weekly calendar, conflict detection, and plan comparison. Fully Persian and RTL.",
+    descriptionFa:
+      "یک اپلیکیشن تک‌صفحه‌ای React + TypeScript کاملاً سمت کلاینت برای برنامه‌ریزی درس‌های ترم — ورود CSV، تقویم هفتگی کشیدن و رها کردن، تشخیص تداخل و مقایسه برنامه‌ها. کاملاً فارسی و راست‌به‌چپ.",
     image: "/thumbnails/university-course-scheduler.png",
     tags: ["react", "typescript", "tailwindcss", "zustand", "vite"],
     type: "webapp",
@@ -98,7 +112,10 @@ export const projects: Project[] = [
   {
     id: 8,
     title: "GitFather",
-    description: "An automation tool for GitHub that manages repositories, issues, and pull requests efficiently.",
+    description:
+      "An automation tool for GitHub that manages repositories, issues, and pull requests efficiently.",
+    descriptionFa:
+      "یک ابزار اتوماسیون برای GitHub که مخازن، مسائل و pull request ها را به‌شکل کارآمد مدیریت می‌کند.",
     image: "/thumbnails/gitfather.png",
     tags: ["python", "github", "git"],
     type: "other",
@@ -110,7 +127,10 @@ export const projects: Project[] = [
   {
     id: 9,
     title: "DevHub",
-    description: "A developer community platform featuring articles, tutorials, and collaborative coding spaces.",
+    description:
+      "A developer community platform featuring articles, tutorials, and collaborative coding spaces.",
+    descriptionFa:
+      "یک پلتفرم انجمن توسعه‌دهندگان با مقاله‌ها، آموزش‌ها و فضاهای کدنویسی گروهی.",
     image: "/thumbnails/devhub.png",
     tags: ["react", "nodedotjs", "postgresql"],
     type: "webapp",
@@ -121,3 +141,8 @@ export const projects: Project[] = [
   },
   
 ]
+
+/** Picks the description for the active locale, falling back to English. */
+export function getProjectDescription(project: Project, locale: string): string {
+  return locale === 'fa' ? (project.descriptionFa ?? project.description) : project.description
+}

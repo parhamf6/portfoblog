@@ -1,5 +1,6 @@
 // components/quote-share/ShareDialog.tsx
 import React, { useState, useRef, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import { X, DownloadSimple, Copy, CheckCircle, Palette, TextT, Layout, ImageSquare, ShareNetwork, TwitterLogo, FacebookLogo, LinkedinLogo, InstagramLogo } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,21 +20,21 @@ interface ShareDialogProps {
 const colorThemes = [
   { 
     id: 'solar-flare', 
-    name: 'Solar Flare', 
+    nameKey: 'solarFlare', 
     background: '#F8DF0B', // Primary Yellow
     textColor: '#1B1B23',  // Very dark foreground
     gradient: '#22C7E8'    // Cyan accent
   },
   { 
     id: 'ember-glow', 
-    name: 'Ember Glow', 
+    nameKey: 'emberGlow', 
     background: '#F82E0B', // Secondary Red-Orange
     textColor: '#1B1B23',  // Very dark foreground
     gradient: '#9C4DFF'    // Purple accent
   },
   { 
     id: 'minimal', 
-    name: 'Minimal', 
+    nameKey: 'minimal', 
     background: '#FFFFFF', 
     textColor: '#000000',
     gradient: '#F8F9FA'
@@ -41,10 +42,10 @@ const colorThemes = [
 ];
 
 const aspectRatios = [
-  { id: 'square' as const, label: 'Square', icon: '⬜', description: '1:1' },
-  { id: 'instagram' as const, label: 'Instagram', icon: '📱', description: '4:5' },
-  { id: 'twitter' as const, label: 'Twitter', icon: '🐦', description: '16:9' },
-  { id: 'pinterest' as const, label: 'Pinterest', icon: '📌', description: '2:3' },
+  { id: 'square' as const, labelKey: 'square', icon: '⬜', description: '1:1' },
+  { id: 'instagram' as const, labelKey: 'instagram', icon: '📱', description: '4:5' },
+  { id: 'twitter' as const, labelKey: 'twitter', icon: '🐦', description: '16:9' },
+  { id: 'pinterest' as const, labelKey: 'pinterest', icon: '📌', description: '2:3' },
 ];
 
 // const fontFamilies = [
@@ -59,21 +60,22 @@ const fontFamilies = [
 ];
 
 const layouts = [
-  { id: 'classic' as const, label: 'Classic', icon: '📜' },
-  { id: 'minimal' as const, label: 'Minimal', icon: '✨' },
-  { id: 'centered' as const, label: 'Centered', icon: '🎯' }
+  { id: 'classic' as const, labelKey: 'classic', icon: '📜' },
+  { id: 'minimal' as const, labelKey: 'minimal', icon: '✨' },
+  { id: 'centered' as const, labelKey: 'centered', icon: '🎯' }
 ];
 
 const patterns = [
-  { id: 'none' as const, label: 'None' },
-  { id: 'dots' as const, label: 'Dots' },
-  { id: 'lines' as const, label: 'Lines' },
-  { id: 'grid' as const, label: 'Grid' }
+  { id: 'none' as const, labelKey: 'none' },
+  { id: 'dots' as const, labelKey: 'dots' },
+  { id: 'lines' as const, labelKey: 'lines' },
+  { id: 'grid' as const, labelKey: 'grid' }
 ];
 
 const MAX_QUOTE_LENGTH = 420; // You can adjust this
 
 export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initialData }) => {
+  const t = useTranslations('blog.quote');
   const [data, setData] = useState<ShareDialogData>(initialData);
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState('preview');
@@ -125,7 +127,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
     };
     
     if (platform === 'instagram') {
-      alert('Instagram doesn\'t support direct sharing. Please download the image and share it manually.');
+      alert(t('instagramAlert'));
       return;
     }
     
@@ -215,7 +217,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
             <div className="flex flex-row justify-between items-center">
               <DialogTitle className="flex items-center gap-2">
                 <ShareNetwork className="h-5 w-5" />
-                Create & Share Quote
+                {t('title')}
               </DialogTitle>
               <Button variant="ghost" size="sm" onClick={onClose}>
                 <X className="h-4 w-4" />
@@ -226,15 +228,15 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
           <DialogTabs value={activeTab} onValueChange={setActiveTab}>
             <DialogTab value="preview" className="flex items-center gap-2">
               <ImageSquare className="h-4 w-4" />
-              Preview
+              {t('tabs.preview')}
             </DialogTab>
             <DialogTab value="customize" className="flex items-center gap-2">
               <Palette className="h-4 w-4" />
-              Customize
+              {t('tabs.customize')}
             </DialogTab>
             <DialogTab value="text" className="flex items-center gap-2">
               <TextT className="h-4 w-4" />
-              Text
+              {t('tabs.text')}
             </DialogTab>
           </DialogTabs>
           
@@ -244,8 +246,8 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                 {/* Warning outside preview */}
                 {data.text.length > MAX_QUOTE_LENGTH && (
                   <div className="mb-2 p-3 rounded bg-yellow-100 text-yellow-800 font-semibold text-center border border-yellow-300">
-                    ⚠️ This quote is very long. The image may not render perfectly.<br />
-                    Consider shortening your quote for best results.
+                    {t('longQuoteWarning')}<br />
+                    {t('longQuoteHint')}
                   </div>
                 )}
                 <ScrollArea className="relative p-1 rounded-lg min-h-[250px] max-h-[400px] flex flex-col justify-center overflow-auto">
@@ -278,7 +280,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                         </>
                       ) : (
                         <div className="text-center opacity-60" style={{ color: data.textColor }}>
-                          <p className="text-lg">Select text from the article to create a quote</p>
+                          <p className="text-lg">{t('emptyPreview')}</p>
                         </div>
                       )}
                     </div>
@@ -299,7 +301,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                     className="flex items-center gap-2"
                   >
                     <DownloadSimple className="h-4 w-4" />
-                    Download Image
+                    {t('downloadImage')}
                   </Button>
                   
                   <Button 
@@ -309,13 +311,13 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                     className="flex items-center gap-2"
                   >
                     {copied ? <CheckCircle className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                    {copied ? 'Copied!' : 'Copy Text'}
+                    {copied ? t('copied') : t('copyText')}
                   </Button>
                 </div>
                 
                 {/* Social Sharing */}
                 <div className="pt-4 border-t">
-                  <h3 className="text-sm font-medium mb-3">Share to Social Media</h3>
+                  <h3 className="text-sm font-medium mb-3">{t('shareToSocial')}</h3>
                   <div className="flex flex-wrap gap-2 justify-center">
                     <Button 
                       variant="outline" 
@@ -324,7 +326,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                       className="flex items-center gap-2"
                     >
                       <TwitterLogo className="h-4 w-4" />
-                      Twitter
+                      {t('platforms.twitter')}
                     </Button>
                     
                     <Button 
@@ -334,7 +336,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                       className="flex items-center gap-2"
                     >
                       <FacebookLogo className="h-4 w-4" />
-                      Facebook
+                      {t('platforms.facebook')}
                     </Button>
                     
                     <Button 
@@ -344,7 +346,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                       className="flex items-center gap-2"
                     >
                       <LinkedinLogo className="h-4 w-4" />
-                      LinkedIn
+                      {t('platforms.linkedin')}
                     </Button>
                     
                     <Button 
@@ -354,7 +356,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                       className="flex items-center gap-2"
                     >
                       <span className="text-lg">📌</span>
-                      Pinterest
+                      {t('platforms.pinterest')}
                     </Button>
                     
                     <Button 
@@ -364,7 +366,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                       className="flex items-center gap-2"
                     >
                       <InstagramLogo className="h-4 w-4" />
-                      Instagram
+                      {t('platforms.instagram')}
                     </Button>
                   </div>
                 </div>
@@ -375,7 +377,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
               <div className="space-y-6">
                 {/* Theme Selection */}
                 <div>
-                  <Label className="text-sm font-medium mb-3 block">Color Theme</Label>
+                  <Label className="text-sm font-medium mb-3 block">{t('colorTheme')}</Label>
                   <div className="grid grid-cols-2 gap-3">
                     {colorThemes.map(theme => (
                       <button
@@ -393,7 +395,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                             background: `linear-gradient(135deg, ${theme.background}, ${theme.gradient})` 
                           }}
                         />
-                        <div className="text-sm font-medium">{theme.name}</div>
+                        <div className="text-sm font-medium">{t(`themes.${theme.nameKey}`)}</div>
                       </button>
                     ))}
                     <button
@@ -405,13 +407,13 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                       onClick={() => setIsCustomColor(true)}
                     >
                       <div className="w-full h-16 rounded mb-2 bg-gradient-to-r from-red-400 via-purple-500 to-blue-500" />
-                      <div className="text-sm font-medium">Custom</div>
+                      <div className="text-sm font-medium">{t('custom')}</div>
                     </button>
                   </div>
                   {isCustomColor && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-background rounded-lg mt-3 border">
                       <div>
-                        <Label className="text-sm font-medium mb-2 block">Background Color</Label>
+                        <Label className="text-sm font-medium mb-2 block">{t('backgroundColor')}</Label>
                         <div className="flex gap-2 items-center">
                           <input
                             type="color"
@@ -429,7 +431,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                         </div>
                       </div>
                       <div>
-                        <Label className="text-sm font-medium mb-2 block">Text Color</Label>
+                        <Label className="text-sm font-medium mb-2 block">{t('textColor')}</Label>
                         <div className="flex gap-2 items-center">
                           <input
                             type="color"
@@ -492,7 +494,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                 
                 {/* Pattern Selection */}
                 <div>
-                  <Label className="text-sm font-medium mb-3 block">Pattern Overlay</Label>
+                  <Label className="text-sm font-medium mb-3 block">{t('patternOverlay')}</Label>
                   <div className="grid grid-cols-4 gap-2">
                     {patterns.map(pattern => (
                       <button
@@ -504,7 +506,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                         } transition-colors`}
                         onClick={() => updateData({ pattern: pattern.id })}
                       >
-                        <div className="text-sm">{pattern.label}</div>
+                        <div className="text-sm">{t(`patterns.${pattern.labelKey}`)}</div>
                       </button>
                     ))}
                   </div>
@@ -514,7 +516,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                 <div>
                   <Label className="text-sm font-medium mb-3 flex items-center gap-2">
                     <Layout className="h-4 w-4" />
-                    Layout Style
+                    {t('layoutStyle')}
                   </Label>
                   <div className="grid grid-cols-3 gap-2">
                     {layouts.map(layout => (
@@ -528,7 +530,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                         onClick={() => updateData({ layout: layout.id })}
                       >
                         <div className="text-xl mb-1">{layout.icon}</div>
-                        <div className="text-xs font-medium">{layout.label}</div>
+                        <div className="text-xs font-medium">{t(`layouts.${layout.labelKey}`)}</div>
                       </button>
                     ))}
                   </div>
@@ -558,7 +560,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                 
                 {/* Aspect Ratio */}
                 <div>
-                  <Label className="text-sm font-medium mb-3 block">Aspect Ratio</Label>
+                  <Label className="text-sm font-medium mb-3 block">{t('aspectRatio')}</Label>
                   <div className="grid grid-cols-2  gap-2">
                     {aspectRatios.map(ratio => (
                       <button
@@ -572,7 +574,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                       >
                         <span className="text-lg">{ratio.icon}</span>
                         <div className="flex-1">
-                          <div className="font-medium">{ratio.label}</div>
+                          <div className="font-medium">{t(`aspectRatios.${ratio.labelKey}`)}</div>
                           <div className="text-xs text-gray-500">{ratio.description}</div>
                         </div>
                       </button>
@@ -606,16 +608,16 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
             {activeTab === 'text' && (
               <div className="space-y-6">
                 <div>
-                  <Label htmlFor="quote-text" className="text-sm font-medium mb-2 block">Quote Text</Label>
+                  <Label htmlFor="quote-text" className="text-sm font-medium mb-2 block">{t('quoteText')}</Label>
                   <textarea
                     id="quote-text"
                     value={data.text}
                     onChange={(e) => updateData({ text: e.target.value })}
-                    placeholder="Enter or edit your quote text here..."
+                    placeholder={t('quotePlaceholder')}
                     className="w-full h-32 p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-primary focus:border-transparent bg-card text-card-foreground"
                   />
                   <div className="text-xs text-gray-500 mt-1 text-right">
-                    {data.text.length} characters
+                    {t('characters', { count: data.text.length })}
                   </div>
                 </div>
                 
@@ -641,7 +643,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                 </div> */}
                 
                 <div className="pt-4 border-t">
-                  <h3 className="text-sm font-medium mb-3">Quick Actions</h3>
+                  <h3 className="text-sm font-medium mb-3">{t('quickActions')}</h3>
                   <div className="flex flex-wrap gap-3">
                     <Button 
                       onClick={() => canvasRef.current?.downloadImage()}
@@ -649,7 +651,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                       className="flex items-center gap-2"
                     >
                       <DownloadSimple className="h-4 w-4" />
-                      Download Image
+                      {t('downloadImage')}
                     </Button>
                     
                     <Button 
@@ -659,7 +661,7 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({ open, onClose, initial
                       className="flex items-center gap-2"
                     >
                       {copied ? <CheckCircle className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                      {copied ? 'Copied!' : 'Copy Text'}
+                      {copied ? t('copied') : t('copyText')}
                     </Button>
                   </div>
                 </div>

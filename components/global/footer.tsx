@@ -1,18 +1,22 @@
 "use client";
 
 import { useCallback, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { ArrowUpRight, Envelope, GithubLogoIcon } from "@phosphor-icons/react";
-
-const socials = [
-  { name: "GitHub", href: "https://github.com/parhamf6", icon: GithubLogoIcon },
-  { name: "Email", href: "mailto:parhamfdev@proton.me", icon: Envelope },
-];
+import { Link, useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { ArrowUpRight, Envelope, GithubLogoIcon, TelegramLogo } from "@phosphor-icons/react";
 
 export default function Footer() {
   const router = useRouter();
+  const t = useTranslations("global.footer");
+  const nav = useTranslations("global.nav");
+  const socialsT = useTranslations("global.socials");
   const currentYear = new Date().getFullYear();
+
+  const socials = [
+    { name: socialsT("github"), href: "https://github.com/parhamf6", icon: GithubLogoIcon },
+    { name: socialsT("telegram"), href: "https://t.me/parhamfdev", icon: TelegramLogo },
+    { name: socialsT("email"), href: "mailto:parhamfdev@proton.me", icon: Envelope },
+  ];
 
   // Keep the Konami-code easter egg: ↑↑↓↓←→←→BA → /well-done
   const triggerEasterEgg = useCallback(() => {
@@ -53,11 +57,10 @@ export default function Footer() {
             <p className="font-mono text-sm">
               <span className="text-primary">~/</span>
               <span className="font-medium">parham</span>
-              <span className="text-muted-foreground"> — developer & biologist</span>
+              <span className="text-muted-foreground"> {t("bioRole")}</span>
             </p>
             <p className="font-mono text-sm leading-relaxed text-muted-foreground">
-              Building practical tools and writing honest notes about what I learn.
-              Part portfolio, part lab notebook.
+              {t("bio")}
             </p>
             <div className="flex items-center gap-2">
               {socials.map((social) => (
@@ -77,22 +80,22 @@ export default function Footer() {
           </div>
 
           {/* Quick links */}
-          <nav className="font-mono text-sm" aria-label="Footer">
-            <p className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">sitemap</p>
+          <nav className="font-mono text-sm" aria-label={t("navAria")}>
+            <p className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">{t("sitemap")}</p>
             <ul className="space-y-2">
               <li>
                 <Link href="/" className="text-muted-foreground transition-colors hover:text-primary">
-                  home
+                  {nav("home")}
                 </Link>
               </li>
               <li>
                 <Link href="/projects" className="text-muted-foreground transition-colors hover:text-primary">
-                  projects
+                  {nav("projects")}
                 </Link>
               </li>
               <li>
                 <Link href="/blogs" className="text-muted-foreground transition-colors hover:text-primary">
-                  blog
+                  {nav("blog")}
                 </Link>
               </li>
             </ul>
@@ -102,13 +105,13 @@ export default function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 font-mono text-xs text-muted-foreground sm:flex-row">
           <span>© {currentYear} Parham Forati</span>
           <div className="flex items-center gap-5">
-            <span>built with love, coffee and help of AI</span>
+            <span>{t("builtWith")}</span>
             <button
               onClick={triggerEasterEgg}
               className="cursor-pointer opacity-40 transition-opacity hover:opacity-100"
-              aria-label="Easter egg"
+              aria-label={t("easterEggAria")}
             >
-              for the curious
+              {t("curious")}
             </button>
           </div>
         </div>

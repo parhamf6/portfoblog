@@ -80,6 +80,9 @@ export const BlogPosts: BlogCardProps[] = [
     title: "Understanding DNS: How the Internet's Phone Book Really Works (+ Security Basics)",
     description:
       "Learn how DNS really works! Complete guide to domain name resolution with visual diagrams, practical examples, and essential security basics for developers.",
+    titleFa: "درک DNS: دفترچه تلفن اینترنت واقعاً چطور کار می‌کند (+ مبانی امنیت)",
+    descriptionFa:
+      "یاد بگیرید DNS واقعاً چطور کار می‌کند! راهنمای کامل حل نام دامنه با نمودارهای بصری، مثال‌های عملی و مبانی ضروری امنیت برای توسعه‌دهندگان.",
     // coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop&q=80',
     coverImage: "/thumbnails/dns-guide-visual.jpg",
     techTags: ["Network Security", "OWASP", "DNS", "Web Development", "Cybersecurity", "DevOps"],
@@ -99,6 +102,9 @@ export const BlogPosts: BlogCardProps[] = [
     title: "Understanding Web Servers: My Apache Learning Journey",
     description:
       "After diving deep into DNS in my previous post, I've been exploring web servers - specifically Apache. Here's everything I learned about how these digital workhorses actually function, with practical examples and security insights that surprised me.",
+    titleFa: "درک وب‌سرورها: سفر یادگیری من با آپاچی",
+    descriptionFa:
+      "بعد از عمیق شدن در DNS در پست قبلی، رفتم سراغ وب‌سرورها — به‌طور خاص آپاچی. اینجا همه چیزی است که درباره‌ی اینکه این کارگرهای دیجیتال واقعاً چطور کار می‌کنند یاد گرفتم، همراه با مثال‌های عملی و نکات امنیتی‌ای که غافلگیرکننده بودند.",
     // coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop&q=80',
     coverImage: "/thumbnails/understanding-web-servers-my-apache-learning-journey.png",
     techTags: ["Network Security", "OWASP","Web Server", "Web Development", "Apache", "DevOps"],
@@ -118,6 +124,9 @@ export const BlogPosts: BlogCardProps[] = [
     title: "Understanding URLs and HTTP: My Deep Dive into Web Communication",
     description:
       "Building on my web server knowledge, I explored the fascinating world of URLs and HTTP protocols. From URL anatomy to HTTP headers, here's everything I discovered about how browsers and servers actually communicate - including some mind-blowing security implications.",
+    titleFa: "درک URL و HTTP: غواصی عمیق من در ارتباطات وب",
+    descriptionFa:
+      "بر پایه‌ی دانسته‌هایم از وب‌سرور، دنیای شگفت‌انگیز پروتکل‌های URL و HTTP را کاویدم. از آناتومی URL تا هدرهای HTTP — اینجا همه چیزی است که درباره‌ی نحوه‌ی واقعی ارتباط مرورگرها و سرورها یافتم، از جمله نکات امنیتی شگفت‌انگیز.",
     coverImage: "/thumbnails/understanding-urls-and-http-my-deep-dive-into-web-communication.jpg",
     techTags: ["Network Security", "OWASP", "HTTP", "URL", "Web Protocols", "Browser Security"],
     meta: {
@@ -132,3 +141,13 @@ export const BlogPosts: BlogCardProps[] = [
     primaryTech: "network",
   }
 ]
+
+/** Picks the title for the active locale, falling back to English. */
+export function getPostTitle(post: BlogCardProps, locale: string): string {
+  return locale === 'fa' ? (post.titleFa ?? post.title) : post.title
+}
+
+/** Picks the description for the active locale, falling back to English. */
+export function getPostDescription(post: BlogCardProps, locale: string): string {
+  return locale === 'fa' ? (post.descriptionFa ?? post.description) : post.description
+}

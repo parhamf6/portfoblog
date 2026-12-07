@@ -1,21 +1,423 @@
 {
-    "global":{
-            "siteName": "My Portfoblog",
-            "nav": {
-            "home": "Home",
-            "blog": "Blog",
-            "projects": "Projects",
-            "about": "About",
-            "contact":"Contact"
-        }
+  "metadata": {
+    "title": "Parham Forati — Developer & Biologist",
+    "description": "Self-taught developer, molecular biologist and tech enthusiast. Building practical tools and writing honest notes — part portfolio, part lab notebook.",
+    "siteName": "Parham Forati"
+  },
+  "global": {
+    "siteName": "My Portfoblog",
+    "nav": {
+      "home": "Home",
+      "blog": "Blog",
+      "projects": "Projects",
+      "about": "About",
+      "contact": "Contact"
     },
-    "home":{
-        "hero":{
-            "heading":"Think It. Build It. Share It.",
-            "pareagraph":"Im a self-taught developer on a long-term mission to deeply understand programming, design, and learning.Here youll find working code, honest writing, and handcrafted tools — all open, all evolving.This isnt a finished product. Its a living thing.",
-            "cta1":"Read What Im Learning",
-            "cta1arrow":"→",
-            "cta2":"Use What Im Building"
-        }
+    "footer": {
+      "bioRole": "— developer & biologist",
+      "bio": "Building practical tools and writing honest notes about what I learn. Part portfolio, part lab notebook.",
+      "sitemap": "sitemap",
+      "builtWith": "built with love, coffee and help of AI",
+      "curious": "for the curious",
+      "navAria": "Footer",
+      "easterEggAria": "Easter egg"
+    },
+    "languageSwitch": "Switch language",
+    "socials": {
+      "github": "GitHub",
+      "telegram": "Telegram",
+      "email": "Email"
     }
+  },
+  "home": {
+    "hero": {
+      "terminal": "~/portfolio $ whoami",
+      "name": "Parham",
+      "surname": "Forati",
+      "role": "Developer · Molecular Biologist · Tech Enthusiast",
+      "tagline": "Self-taught developer building practical tools and writing honest notes about what I learn — part portfolio, part lab notebook.",
+      "resume": "resume.pdf",
+      "sayHi": "say hi",
+      "busy": "busy at the moment",
+      "scroll": "scroll"
+    },
+    "about": {
+      "cmd": "whoami",
+      "title": "Developer & biologist, building in the open.",
+      "p1": "I'm a self-taught developer on a long-term mission to deeply understand programming, design, and learning. I study molecular biology by day and build software at night.",
+      "p2": "Here you'll find working code, honest writing, and handcrafted tools — all open, all evolving. This isn't a finished product. It's a living thing.",
+      "locationLabel": "location",
+      "emailLabel": "email",
+      "statusLabel": "status",
+      "focusLabel": "focus",
+      "location": "Tehran, IR",
+      "status": "open to work",
+      "focus": "AI · web security · open source"
+    },
+    "stack": {
+      "cmd": "which stack",
+      "title": "The tools I reach for.",
+      "primary": "primary",
+      "frontend": "frontend",
+      "backend": "backend",
+      "toolsDevops": "tools & devops"
+    },
+    "journey": {
+      "cmd": "history",
+      "title": "The path so far.",
+      "educationLabel": "education",
+      "careerLabel": "career",
+      "education": {
+        "degree": "Bachelor of Molecular Biology",
+        "degreePlace": "University of Sciences",
+        "degreePeriod": "2024 — present",
+        "skills": "Development skills",
+        "skillsPlace": "University of books & the internet",
+        "skillsPeriod": "2020 — present"
+      },
+      "career": {
+        "role": "Full-Stack Developer",
+        "rolePlace": "Freelance",
+        "rolePeriod": "2022 — present"
+      }
+    },
+    "projects": {
+      "cmd": "ls projects/",
+      "title": "Selected work.",
+      "viewAll": "view all",
+      "caseStudy": "case study",
+      "liveDemo": "live demo",
+      "source": "source",
+      "live": "live",
+      "archived": "archived"
+    },
+    "blog": {
+      "cmd": "tail -2 notes/",
+      "title": "Latest notes.",
+      "allNotes": "all notes",
+      "minRead": "{count} min read"
+    },
+    "toc": {
+      "about": "about",
+      "stack": "stack",
+      "projects": "projects",
+      "blog": "blog",
+      "journey": "journey"
+    },
+    "tocAria": "Sections",
+    "tocShort": {
+      "about": "about",
+      "stack": "stack",
+      "projects": "work",
+      "blog": "blog",
+      "journey": "path"
+    }
+  },
+  "blog": {
+    "index": {
+      "cmd": "cat notes.md",
+      "title": "The lab notebook",
+      "subtitle": "Notes, tutorials and the stories behind the projects.",
+      "searchPlaceholder": "Search notes...",
+      "searchAria": "Search notes",
+      "clearSearch": "Clear search",
+      "bookmarks": "bookmarks ({count})",
+      "bookmark": "Bookmark",
+      "removeBookmark": "Remove bookmark",
+      "minRead": "{count} min read",
+      "noBookmarks": "no bookmarked notes yet.",
+      "noMatches": "no notes match \"{query}\".",
+      "readAria": "Read {title}"
+    },
+    "post": {
+      "allNotes": "all notes",
+      "moreNotes": "more notes",
+      "minRead": "{count} min read",
+      "relatedCmd": "grep -l related notes/",
+      "keepReading": "Keep reading"
+    },
+    "share": {
+      "share": "Share",
+      "shareArticle": "Share this article",
+      "choosePlatform": "Choose your platform",
+      "linkCopied": "Link copied!",
+      "email": "Email",
+      "copyLink": "Copy Link",
+      "emailBody": "Check out this article: {url}"
+    },
+    "mermaid": {
+      "diagram": "Diagram",
+      "code": "Mermaid Code",
+      "codeTab": "Code",
+      "rendering": "Rendering diagram...",
+      "help": "Help",
+      "tips": "Tips",
+      "keyboardShortcuts": "Keyboard Shortcuts",
+      "mouseTouch": "Mouse & Touch Controls",
+      "zoomIn": "Zoom In",
+      "zoomOut": "Zoom Out",
+      "reset": "Reset",
+      "fullscreen": "Fullscreen",
+      "download": "Download",
+      "fit": "Fit",
+      "fitButton": "FIT",
+      "downloadSvg": "Download SVG",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "errorTitle": "Diagram Rendering Error",
+      "errorFallback": "Failed to render diagram",
+      "shortcut": {
+        "zoomWithWheel": "Zoom with Mouse Wheel",
+        "resetView": "Reset View",
+        "fitToScreen": "Fit to Screen",
+        "panDiagram": "Pan Diagram",
+        "panFaster": "Pan Faster",
+        "showHelp": "Show Help"
+      },
+      "mouse": {
+        "clickDrag": "Click and Drag",
+        "clickDragDesc": "Pan around the diagram",
+        "ctrlScroll": "Ctrl + Scroll Wheel",
+        "ctrlScrollDesc": "Smooth zoom in and out",
+        "pinch": "Pinch Gesture",
+        "pinchDesc": "Zoom on touch devices",
+        "touchDrag": "Touch and Drag",
+        "touchDragDesc": "Pan on mobile devices"
+      },
+      "tip": {
+        "fit": "Use the <b>FIT</b> button to automatically scale the diagram to fit your screen",
+        "code": "Switch to the <b>Code</b> tab to view and copy the Mermaid source",
+        "pinch": "On mobile, use two fingers to pinch zoom for precise control",
+        "fullscreen": "Press <kbd>F</kbd> for distraction-free fullscreen mode"
+      }
+    },
+    "md": {
+      "copy": "Copy",
+      "copied": "Copied!",
+      "loadingDiagram": "Loading diagram..."
+    },
+    "quote": {
+      "title": "Create & Share Quote",
+      "tabs": {
+        "preview": "Preview",
+        "customize": "Customize",
+        "text": "Text"
+      },
+      "longQuoteWarning": "⚠️ This quote is very long. The image may not render perfectly.",
+      "longQuoteHint": "Consider shortening your quote for best results.",
+      "emptyPreview": "Select text from the article to create a quote",
+      "downloadImage": "Download Image",
+      "copied": "Copied!",
+      "copyText": "Copy Text",
+      "shareToSocial": "Share to Social Media",
+      "platforms": {
+        "twitter": "Twitter",
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "pinterest": "Pinterest",
+        "instagram": "Instagram"
+      },
+      "instagramAlert": "Instagram doesn't support direct sharing. Please download the image and share it manually.",
+      "colorTheme": "Color Theme",
+      "themes": {
+        "solarFlare": "Solar Flare",
+        "emberGlow": "Ember Glow",
+        "minimal": "Minimal"
+      },
+      "custom": "Custom",
+      "backgroundColor": "Background Color",
+      "textColor": "Text Color",
+      "patternOverlay": "Pattern Overlay",
+      "patterns": {
+        "none": "None",
+        "dots": "Dots",
+        "lines": "Lines",
+        "grid": "Grid"
+      },
+      "layoutStyle": "Layout Style",
+      "layouts": {
+        "classic": "Classic",
+        "minimal": "Minimal",
+        "centered": "Centered"
+      },
+      "fontFamily": "Font Family",
+      "fonts": {
+        "sans": "Sans",
+        "serif": "Serif",
+        "mono": "Mono"
+      },
+      "aspectRatio": "Aspect Ratio",
+      "aspectRatios": {
+        "square": "Square",
+        "instagram": "Instagram",
+        "twitter": "Twitter",
+        "pinterest": "Pinterest"
+      },
+      "addWatermark": "Add Watermark",
+      "watermarkPlaceholder": "Enter watermark text",
+      "quoteText": "Quote Text",
+      "quotePlaceholder": "Enter or edit your quote text here...",
+      "characters": "{count} characters",
+      "author": "Author",
+      "authorPlaceholder": "Author name",
+      "source": "Source",
+      "sourcePlaceholder": "Source/Website",
+      "quickActions": "Quick Actions"
+    }
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "message": "The page you're looking for seems to have wandered into the void. Let's get you back on track.",
+    "goHome": "Go Home",
+    "browseBlog": "Browse Blog",
+    "goBack": "Go back to previous page"
+  },
+  "projects": {
+    "index": {
+      "cmd": "ls projects/",
+      "title": "All projects",
+      "subtitle": "A log of things I've built — tools, experiments and long-running obsessions.",
+      "searchPlaceholder": "Search projects...",
+      "searchAria": "Search projects",
+      "clearSearch": "Clear search",
+      "noMatches": "no projects match \"{query}\".",
+      "type": {
+        "webapp": "webapp",
+        "playbook": "playbook",
+        "plugin": "plugin",
+        "other": "other"
+      }
+    },
+    "page": {
+      "allProjects": "all projects",
+      "backToProjects": "back to projects",
+      "status": "status",
+      "duration": "duration",
+      "role": "role",
+      "stack": "stack",
+      "liveDemo": "live demo",
+      "source": "source",
+      "live": "Live",
+      "quickSummary": "Quick summary",
+      "problem": "problem",
+      "solution": "solution",
+      "impact": "impact",
+      "keyFeatures": "Key features",
+      "summaryCmd": "head summary.md",
+      "featuresCmd": "cat features.txt",
+      "ctaTitle": "Interested in working together?",
+      "ctaBody": "I'm always open to discussing new opportunities and interesting projects. Let's create something amazing together.",
+      "ctaButton": "get in touch"
+    }
+  },
+  "wellDone": {
+    "common": {
+      "go-back": "Go Back",
+      "back-aria-label": "Go back"
+    },
+    "guess": {
+      "title": "🎯 Guess the Number!",
+      "start-message": "Guess a number between 1 and 100!",
+      "invalid-number": "Please enter a valid number between 1 and 100",
+      "correct": "🎉 Correct! You got it in {attempts} attempts!",
+      "too-low": "📈 Too low! Try higher. (Attempt {attempts})",
+      "too-high": "📉 Too high! Try lower. (Attempt {attempts})",
+      "placeholder": "Enter your guess",
+      "guess-button": "Guess!",
+      "exit-hint": "Press ESC to exit",
+      "exit-submit-hint": "Press ESC to exit, Enter to submit"
+    },
+    "rps": {
+      "title": "🎮 Rock Paper Scissors",
+      "score": "You: {playerScore} | Computer: {computerScore}",
+      "win": "🎉 You Win!",
+      "lose": "💥 You Lose!",
+      "tie": "🤝 It's a Tie!",
+      "hint": "Click buttons or press 1, 2, 3 keys | ESC to exit"
+    },
+    "typing": {
+      "title": "⌨️ Typing Speed Test",
+      "wpm": "WPM:",
+      "accuracy": "Accuracy:",
+      "placeholder-start": "Start typing here...",
+      "placeholder-done": "Test completed! Press ESC to exit",
+      "complete": "🎉 Test Complete!",
+      "exit-hint": "Press ESC to exit",
+      "sentence-1": "The quick brown fox jumps over the lazy dog",
+      "sentence-2": "JavaScript is a versatile programming language",
+      "sentence-3": "React makes building user interfaces enjoyable",
+      "sentence-4": "TypeScript adds static typing to JavaScript",
+      "sentence-5": "CSS Grid and Flexbox are powerful layout tools"
+    },
+    "matrix": {
+      "title": "🌐 Welcome to the Matrix",
+      "hint": "\"There is no spoon\" - Press ESC to return to reality"
+    },
+    "welcome": {
+      "title": "🚀 Welcome to the Interactive Portfolio Terminal!",
+      "exploring": "💼 Exploring {name}'s digital workspace...",
+      "experience": "✨ This isn't just a portfolio - it's an experience!",
+      "quick-start-title": "🎯 Quick Start Guide:",
+      "quick-start-help": "├── Type \"help\" to see all available commands",
+      "quick-start-about": "├── Try \"about\" to learn about me",
+      "quick-start-routes": "├── Use \"ls\" to see available routes",
+      "quick-start-games": "├── Play games like \"guess\", \"rps\", or \"typing\"",
+      "quick-start-story": "└── Type \"story\" to hear my journey",
+      "pro-tip": "💡 Pro tip: Use TAB for autocompletion and ↑↓ for history!",
+      "ready": "🎮 Ready to explore? Let's start your journey..."
+    },
+    "messages": {
+      "terminal-cleared": "✨ Terminal cleared! Type \"help\" to see available commands.",
+      "navigated": "🎯 Successfully navigated to /{route}",
+      "command-not-found": "❌ Command not found: '{command}'",
+      "did-you-mean": "💡 Did you mean: {suggestions}?",
+      "type-help": "📚 Type \"help\" to see all available commands"
+    },
+    "terminal": {
+      "processing": "Processing...",
+      "suggestions": "💡 Suggestions:",
+      "press-tab": "Press TAB to cycle through suggestions",
+      "placeholder": "Type a command... (try 'help' to get started)",
+      "online": "Online",
+      "ready": "Ready",
+      "commands-count": "Commands: {count}"
+    },
+    "footer": {
+      "use": "Use ",
+      "for-history": " for history | ",
+      "history-short": " history | ",
+      "for-autocomplete": " for autocomplete | ",
+      "autocomplete-short": " autocomplete | ",
+      "to-exit-games": " to exit games",
+      "exit-short": " exit"
+    },
+    "commands": {
+      "help": { "description": "Show all available commands with categories" },
+      "ls": { "description": "List all available app routes" },
+      "cd": { "description": "Navigate to different app routes" },
+      "pwd": { "description": "Show current working directory" },
+      "about": { "description": "Personal information and background" },
+      "story": { "description": "My journey and personal story" },
+      "skills": { "description": "Technical skills with proficiency levels" },
+      "experience": { "description": "Professional work history and achievements" },
+      "projects": { "description": "Featured projects and portfolio work" },
+      "contact": { "description": "Contact information and social links" },
+      "resume": { "description": "Professional resume and CV" },
+      "guess": { "description": "Number guessing game (1-100)" },
+      "rps": { "description": "Rock Paper Scissors game" },
+      "typing": { "description": "Typing speed test challenge" },
+      "matrix": { "description": "Enter the Matrix digital rain" },
+      "trivia": { "description": "Tech trivia questions" },
+      "joke": { "description": "Random programming joke" },
+      "quote": { "description": "Inspirational developer quote" },
+      "fact": { "description": "Interesting technology fact" },
+      "coffee": { "description": "ASCII coffee art for coding fuel" },
+      "weather": { "description": "Current weather information" },
+      "time": { "description": "Current date and time information" },
+      "clear": { "description": "Clear the terminal screen" },
+      "history": { "description": "Show recent command history" },
+      "sudo": { "description": "Easter egg - sudo attempt" },
+      "whoami": { "description": "Identity check - who am I?" }
+    }
+  }
 }

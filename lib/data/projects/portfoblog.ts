@@ -1,4 +1,5 @@
 import { ProjectData } from "@/types/project";
+import type { ProjectDataFa } from "@/types/project";
 import { Sparkle, Users , TrendUp } from "@phosphor-icons/react";
 
 
@@ -237,3 +238,36 @@ export const PortfoblogData: ProjectData = {
 //       caseStudy: "https://your-blog.com/project-case-study"
 //     }
 //   };
+
+export const PortfoblogDataFa: ProjectDataFa = {
+  tagline: "راه‌حلی که هم‌زمان وبلاگ شخصی و پورتفولیو را فراهم می‌کند",
+  duration: "۲ ماه",
+  role: "توسعه‌دهنده فول‌استک",
+  status: "فعال",
+
+  quickSummary: {
+    problem: {
+      title: "مسئله‌ای که حل شد",
+      detailed:
+        "به‌عنوان یک توسعه‌دهنده، خودم فضایی می‌خواستم که هم کارهایم را برای فرصت‌های شغلی بالقوه نشان دهد و هم بتوانم درباره داستان‌ها و چالش‌های مسیرم بنویسم.",
+    },
+    solution: {
+      title: "راه‌حل ما",
+      detailed:
+        "یک پلتفرم جامع توسعه دادم که نمایش پورتفولیو و نمونه‌کارها را با یک وبلاگ قدرتمند ترکیب می‌کند؛ وبلاگی که هر چیزی را رندر می‌کند و به‌طور ویژه برای بلاگ‌های فنی طراحی شده است.",
+    },
+    impact: {
+      title: "نتایج به‌دست‌آمده",
+      detailed:
+        "پس از راه‌اندازی، بازدید پروفایل و تماس‌های دریافتی‌ام افزایش یافت.",
+    },
+  },
+
+  keyFeatures: [
+    "پورتفولیو و وبلاگ یکپارچه با ناوبری روان",
+    "رندر Markdown با هایلایت سینتکس کد",
+    "طراحی واکنش‌گرا و کلید تغییر حالت تاریک/روشن",
+    "بهینه‌سازی کارایی با lazy loading و code splitting",
+    "رعایت بهترین شیوه‌های SEO و دسترس‌پذیری"
+  ],
+};

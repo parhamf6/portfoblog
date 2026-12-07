@@ -15,6 +15,7 @@ import {
   X
 } from "@phosphor-icons/react";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 
 interface ShareButtonsProps {
@@ -32,6 +33,7 @@ interface ShareOption {
 export function ShareButtons({ title, url }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const t = useTranslations("blog.share");
   
   const shareOptions: ShareOption[] = [
     {
@@ -53,11 +55,11 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
       }
     },
     {
-      name: 'Email',
+      name: t("email"),
       icon: Envelope,
       color: 'text-[#EA4335]',
       action: () => {
-        window.open(`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`Check out this article: ${url}`)}`);
+        window.open(`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(t("emailBody", { url }))}`);
         setIsOpen(false);
       }
     },
@@ -82,7 +84,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
       }
     },
     {
-      name: 'Copy Link',
+      name: t("copyLink"),
       icon: copied ? Check : Link,
       color: copied ? 'text-green-500' : 'text-muted-foreground',
       action: () => {
@@ -112,7 +114,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
             ) : (
               <ShareNetwork className="h-4 w-4" />
             )}
-            Share
+            {t("share")}
           </Button>
         </PopoverTrigger>
         <PopoverContent 
@@ -127,8 +129,8 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
             transition={{ duration: 0.2 }}
           >
             <div className="p-4 border-b border-border">
-              <h3 className="font-medium text-foreground">Share this article</h3>
-              <p className="text-sm text-muted-foreground mt-1">Choose your platform</p>
+              <h3 className="font-medium text-foreground">{t("shareArticle")}</h3>
+              <p className="text-sm text-muted-foreground mt-1">{t("choosePlatform")}</p>
             </div>
             <div className="grid grid-cols-3 gap-2 p-4">
               {shareOptions.map((option) => (
@@ -163,7 +165,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
           exit={{ opacity: 0, y: 10 }}
           transition={{ duration: 0.2 }}
         >
-          <p className="text-sm font-medium text-foreground">Link copied!</p>
+          <p className="text-sm font-medium text-foreground">{t("linkCopied")}</p>
         </motion.div>
       )}
     </div>

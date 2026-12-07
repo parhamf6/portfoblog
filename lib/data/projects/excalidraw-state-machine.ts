@@ -1,4 +1,4 @@
-import { ProjectData } from "@/types/project";
+import { ProjectData, type ProjectDataFa } from "@/types/project";
 import { Sparkle, ArrowsOut, Stack } from "@phosphor-icons/react";
 export const ExcalidrawStateMachineData: ProjectData = {
   title: "Excalidraw State Machine",
@@ -109,4 +109,40 @@ export const ExcalidrawStateMachineData: ProjectData = {
     github: "https://github.com/parhamf6/excalidraw-state-machine",
     caseStudy: "/blogs/excalidraw-state-machine-the-story-behind-it",
   },
+};
+
+export const ExcalidrawStateMachineDataFa: ProjectDataFa = {
+  tagline:
+    "موتور انیمیشنی به سبک کیفریم برای Excalidraw درون Obsidian — درون‌یابی روان موقعیت، اندازه، چرخش و رنگ بین حالت‌هایی که با کلیک روی لینک فعال می‌شوند.",
+  duration: "مراحل اولیه",
+  role: "سازنده و توسعه‌دهنده",
+  status: "فعال",
+
+  quickSummary: {
+    problem: {
+      title: "مسئله‌ای که حل شد",
+      detailed:
+        "ترسیم‌های Excalidraw در Obsidian ایستا هستند — راهی برای ساخت انیمیشن‌های روان به سبک کیفریم وجود نداشت که در آن المان‌ها موقعیت، اندازه، چرخش و رنگشان را درون‌یابی کنند. ساختن توضیح‌های گام‌به‌گام یا سکانس‌های ارائه‌ای درون Excalidraw مستلزم پرش‌های دستی و ناهموار بین فریم‌ها بود.",
+    },
+    solution: {
+      title: "راه‌حل ما",
+      detailed:
+        "این پروژه دو اسکریپت ExcalidrawAutomate ارائه می‌دهد که با هم کار می‌کنند. Helper_DuplicateState.js یک فریم را تکثیر می‌کند و روی هر المان فرزند، customData پایداری به نام tweenId درج می‌کند. PlayHook_StateMachine.js این شناسه‌ها را می‌خواند و هنگام پخش، با کلیک روی لینک، موقعیت، اندازه، چرخش و رنگ المان‌های متناظر را درون‌یابی می‌کند — با رندر تغییرناپذیر (immutable) برای بازنقاشی‌هایی روان و دقیق تا سطح پیکسل.",
+    },
+    impact: {
+      title: "نتایج به‌دست‌آمده",
+      detailed:
+        "اکنون کاربران می‌توانند سکانس‌هایی به سبک اسلاید بسازند که در آن‌ها المان‌ها به‌نرمی بین حالت‌ها حرکت می‌کنند؛ با پشتیبانی چندگروهی، easing و زمان‌بندی سفارشی، و تکثیر تمیز المان‌های پیچیده (دیاگرام‌های Mermaid، شکل‌های گروهی و آیتم‌های کتابخانه).",
+    },
+  },
+
+  keyFeatures: [
+    "درون‌یابی روان ویژگی‌ها: x، y، width، height، angle، strokeWidth، fontSize، strokeColor و backgroundColor",
+    "پشتیبانی چندگروهی: چند سکانس اسلاید مستقل روی یک بوم",
+    "تکثیر تمیز: بازنگاشت containerId، startBinding، endBinding و groupIds برای جلوگیری از چسبیدن ناخواسته",
+    "easing و زمان‌بندی سفارشی از طریق customData روی فریم مبدأ",
+    "محو شدن (fade) المان‌های بی‌جفت به‌جای ظاهر شدن ناگهانی",
+    "رندر تغییرناپذیر برای بازنقاشی‌های بی‌لرزش و دقیق تا سطح پیکسل",
+    "گردش‌کار opacity stacking برای ویرایش آسان انیمیشن‌های پیچیده"
+  ],
 };

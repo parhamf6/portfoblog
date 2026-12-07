@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "prismjs/themes/prism-tomorrow.css";
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -81,6 +82,18 @@
   --sidebar-accent-foreground: #eae6d9;
   --sidebar-border: #26271d;
   --sidebar-ring: #f5a524;
+}
+
+/*
+ * Persian font roles. The Latin faces above carry no Persian glyphs, so the
+ * `fa` locale swaps them for Vazirmatn / Vazir Code / Handjet (see fonts.css).
+ * `--font-serif` is left alone on purpose: it only renders the "404" numeral.
+ */
+[data-locale="fa"] {
+  --font-display: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Vazir Code", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: "Handjet", "Press Start 2P", monospace;
 }
 
 @theme inline {
@@ -217,6 +230,31 @@
   -webkit-user-select: text;
 }
 
+/* Blog prose in the RTL locale: Persian script needs a taller line-height and
+   no negative tracking; inline code stays LTR so tech terms read correctly. */
+[dir="rtl"] .prose p,
+[dir="rtl"] .prose blockquote,
+[dir="rtl"] .prose li,
+[dir="rtl"] .prose h1,
+[dir="rtl"] .prose h2,
+[dir="rtl"] .prose h3,
+[dir="rtl"] .prose h4 {
+  line-height: 2;
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .prose code {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* The English post body reads in a monospace family (--font-sans → JetBrains
+   Mono). Its Farsi twin is Vazir Code (--font-mono), so keep the same family
+   feel for the fa locale instead of falling back to Vazirmatn. */
+[data-locale="fa"] .prose {
+  font-family: var(--font-mono);
+}
+
 /* Thin, theme-aware scrollbar */
 * {
   scrollbar-width: thin;
@@ -224,6 +262,11 @@
 }
 
 /* Retro helper utilities */
+
+/* Mirror directional icons in the RTL locale. */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
 
 /* Subtle blueprint grid, like opencode.ai's background lines */
 .bg-grid {

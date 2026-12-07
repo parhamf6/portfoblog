@@ -1,21 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
-const items = [
-  { id: "about", num: "01", label: "about", short: "about" },
-  { id: "stack", num: "02", label: "stack", short: "stack" },
-  { id: "projects", num: "03", label: "projects", short: "work" },
-  { id: "blog", num: "04", label: "blog", short: "blog" },
-  { id: "journey", num: "05", label: "journey", short: "path" },
+const sections = [
+  { id: "about", num: "01" },
+  { id: "stack", num: "02" },
+  { id: "projects", num: "03" },
+  { id: "blog", num: "04" },
+  { id: "journey", num: "05" },
 ];
 
 export default function TocDock() {
   const [active, setActive] = useState("");
   const [atTop, setAtTop] = useState(true);
   const pathname = usePathname();
+  const t = useTranslations("home");
+
+  const items = sections.map((section) => ({
+    ...section,
+    label: t(`toc.${section.id}`),
+    short: t(`tocShort.${section.id}`),
+  }));
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -56,10 +64,10 @@ export default function TocDock() {
 
   return (
     <>
-      {/* Desktop — left rail */}
+      {/* Desktop — start-side rail (left in LTR, right in RTL) */}
       <nav
-        aria-label="Sections"
-        className="fixed left-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-0.5 md:flex"
+        aria-label={t("tocAria")}
+        className="fixed start-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-0.5 md:flex"
       >
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -101,7 +109,7 @@ export default function TocDock() {
 
       {/* Mobile — bottom dock */}
       <nav
-        aria-label="Sections"
+        aria-label={t("tocAria")}
         className="fixed inset-x-0 bottom-4 z-40 flex justify-center md:hidden"
       >
         <div className="flex items-center gap-0.5 rounded-full border border-border bg-background/90 px-2 py-1.5 shadow-sm backdrop-blur-md">

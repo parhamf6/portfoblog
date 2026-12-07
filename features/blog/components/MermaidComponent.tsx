@@ -1,5 +1,6 @@
 "use client"
 import React, { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { MagnifyingGlassPlus, MagnifyingGlassMinus, CornersOut, CornersIn, ArrowCounterClockwise, DownloadSimple, Code, Eye, Question, Copy, Check } from '@phosphor-icons/react';
 
 interface MermaidComponentProps {
@@ -9,6 +10,7 @@ interface MermaidComponentProps {
 type TabType = 'diagram' | 'code' | 'help';
 
 const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
+  const t = useTranslations('blog.mermaid');
   const containerRef = useRef<HTMLDivElement>(null);
   const svgContainerRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -168,7 +170,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
         }
       } catch (err) {
         console.error('Mermaid rendering error:', err);
-        setError(err instanceof Error ? err.message : 'Failed to render diagram');
+        setError(err instanceof Error ? err.message : t('errorFallback'));
       } finally {
         setIsLoading(false);
       }
@@ -446,7 +448,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
           </div>
           <div className="ml-3">
             <h3 className="text-sm font-medium text-red-800 dark:text-red-200">
-              Diagram Rendering Error
+              {t('errorTitle')}
             </h3>
             <div className="mt-2 text-sm text-red-700 dark:text-red-300">
               <p>{error}</p>
@@ -497,7 +499,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
               }}
             >
               <Eye className="w-4 h-4" />
-              <span className="hidden sm:inline">Diagram</span>
+              <span className="hidden sm:inline">{t('diagram')}</span>
             </button>
             <button
               onClick={() => handleTabChange('code')}
@@ -511,7 +513,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
               }}
             >
               <Code className="w-4 h-4" />
-              <span className="hidden sm:inline">Code</span>
+              <span className="hidden sm:inline">{t('codeTab')}</span>
             </button>
             <button
               onClick={() => handleTabChange('help')}
@@ -525,7 +527,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
               }}
             >
               <Question className="w-4 h-4" />
-              <span className="hidden sm:inline">Help</span>
+              <span className="hidden sm:inline">{t('help')}</span>
             </button>
           </div>
 
@@ -537,7 +539,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
                 disabled={scale <= 0.2}
                 className="p-2 rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 style={{ backgroundColor: 'var(--muted)' }}
-                title="Zoom Out"
+                title={t('zoomOut')}
               >
                 <MagnifyingGlassMinus className="w-4 h-4" style={{ color: 'var(--foreground)' }} />
               </button>
@@ -549,7 +551,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
                 disabled={scale >= 5}
                 className="p-2 rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 style={{ backgroundColor: 'var(--muted)' }}
-                title="Zoom In"
+                title={t('zoomIn')}
               >
                 <MagnifyingGlassPlus className="w-4 h-4" style={{ color: 'var(--foreground)' }} />
               </button>
@@ -557,7 +559,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
                 onClick={handleReset}
                 className="p-2 rounded transition-colors"
                 style={{ backgroundColor: 'var(--muted)' }}
-                title="Reset"
+                title={t('reset')}
               >
                 <ArrowCounterClockwise className="w-4 h-4" style={{ color: 'var(--foreground)' }} />
               </button>
@@ -568,16 +570,16 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
                   backgroundColor: fitToScreen ? 'var(--primary)' : 'var(--muted)',
                   color: fitToScreen ? 'var(--primary-foreground)' : 'var(--foreground)'
                 }}
-                title="Fit"
+                title={t('fit')}
               >
-                <span className="text-xs font-semibold px-1">FIT</span>
+                <span className="text-xs font-semibold px-1">{t('fitButton')}</span>
               </button>
               <div className="hidden sm:flex items-center gap-1 ml-1 pl-1" style={{ borderLeftColor: 'var(--border)', borderLeftWidth: '1px', borderLeftStyle: 'solid' }}>
                 <button
                   onClick={handleDownload}
                   className="p-2 rounded transition-colors"
                   style={{ backgroundColor: 'var(--muted)' }}
-                  title="Download"
+                  title={t('download')}
                 >
                   <DownloadSimple className="w-4 h-4" style={{ color: 'var(--foreground)' }} />
                 </button>
@@ -585,7 +587,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
                   onClick={toggleFullscreen}
                   className="p-2 rounded transition-colors"
                   style={{ backgroundColor: 'var(--muted)' }}
-                  title="Fullscreen"
+                  title={t('fullscreen')}
                 >
                   {isFullscreen ? (
                     <CornersIn className="w-4 h-4" style={{ color: 'var(--foreground)' }} />
@@ -608,7 +610,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
               }}>
           <div className="flex flex-col items-center gap-3">
             <div className="w-8 h-8 border-3 border-yellow-500 border-t-transparent rounded-full animate-spin"></div>
-            <p className="text-sm" style={{ color: 'var(--foreground)' }}>Rendering diagram...</p>
+            <p className="text-sm" style={{ color: 'var(--foreground)' }}>{t('rendering')}</p>
           </div>
         </div>
       )}
@@ -652,7 +654,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
           <div className="w-full h-full overflow-auto p-4">
             <div className="max-w-4xl mx-auto">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold" style={{ color: 'var(--foreground)' }}>Mermaid Code</h3>
+                <h3 className="text-sm font-semibold" style={{ color: 'var(--foreground)' }}>{t('code')}</h3>
                 <button
                   onClick={handleCopyCode}
                   className="flex items-center gap-2 px-3 py-1.5 text-sm rounded transition-colors"
@@ -671,12 +673,12 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
                   {copied ? (
                     <>
                       <Check className="w-4 h-4" />
-                      Copied!
+                      {t('copied')}
                     </>
                   ) : (
                     <>
                       <Copy className="w-4 h-4" />
-                      Copy
+                      {t('copy')}
                     </>
                   )}
                 </button>
@@ -700,7 +702,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
           <div className="w-full h-full overflow-auto p-4">
             <div className="max-w-3xl mx-auto space-y-6">
               <div>
-                <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--foreground)' }}>Keyboard Shortcuts</h3>
+                <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--foreground)' }}>{t('keyboardShortcuts')}</h3>
                 <div className="rounded-lg p-4 space-y-3" style={{ 
                   backgroundColor: 'var(--card)',
                   borderColor: 'var(--border)',
@@ -708,16 +710,16 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
                   borderStyle: 'solid'
                 }}>
                   {[
-                    { key: 'Ctrl + +', desc: 'Zoom In' },
-                    { key: 'Ctrl + -', desc: 'Zoom Out' },
-                    { key: 'Ctrl + Scroll', desc: 'Zoom with Mouse Wheel' },
-                    { key: 'R', desc: 'Reset View' },
-                    { key: 'Ctrl + F', desc: 'Fit to Screen' },
-                    { key: 'F', desc: 'Fullscreen' },
-                    { key: 'Ctrl + S', desc: 'Download SVG' },
-                    { key: 'Arrow Keys', desc: 'Pan Diagram' },
-                    { key: 'Shift + Arrow', desc: 'Pan Faster' },
-                    { key: '?', desc: 'Show Help' },
+                    { key: 'Ctrl + +', desc: t('zoomIn') },
+                    { key: 'Ctrl + -', desc: t('zoomOut') },
+                    { key: 'Ctrl + Scroll', desc: t('shortcut.zoomWithWheel') },
+                    { key: 'R', desc: t('shortcut.resetView') },
+                    { key: 'Ctrl + F', desc: t('shortcut.fitToScreen') },
+                    { key: 'F', desc: t('fullscreen') },
+                    { key: 'Ctrl + S', desc: t('downloadSvg') },
+                    { key: 'Arrow Keys', desc: t('shortcut.panDiagram') },
+                    { key: 'Shift + Arrow', desc: t('shortcut.panFaster') },
+                    { key: '?', desc: t('shortcut.showHelp') },
                   ].map((item, index) => (
                     <div key={index} className="flex justify-between items-center">
                       <span className="text-sm" style={{ color: 'var(--foreground)' }}>{item.desc}</span>
@@ -733,7 +735,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--foreground)' }}>Mouse & Touch Controls</h3>
+                <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--foreground)' }}>{t('mouseTouch')}</h3>
                 <div className="rounded-lg p-4 space-y-3" style={{ 
                   backgroundColor: 'var(--card)',
                   borderColor: 'var(--border)',
@@ -741,10 +743,10 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
                   borderStyle: 'solid'
                 }}>
                   {[
-                    { icon: '🖱️', title: 'Click and Drag', desc: 'Pan around the diagram' },
-                    { icon: '⚙️', title: 'Ctrl + Scroll Wheel', desc: 'Smooth zoom in and out' },
-                    { icon: '🤏', title: 'Pinch Gesture', desc: 'Zoom on touch devices' },
-                    { icon: '👆', title: 'Touch and Drag', desc: 'Pan on mobile devices' },
+                    { icon: '🖱️', title: t('mouse.clickDrag'), desc: t('mouse.clickDragDesc') },
+                    { icon: '⚙️', title: t('mouse.ctrlScroll'), desc: t('mouse.ctrlScrollDesc') },
+                    { icon: '🤏', title: t('mouse.pinch'), desc: t('mouse.pinchDesc') },
+                    { icon: '👆', title: t('mouse.touchDrag'), desc: t('mouse.touchDragDesc') },
                   ].map((item, index) => (
                     <div key={index} className="flex items-start gap-3">
                       <div className="mt-0.5" style={{ color: 'var(--primary)' }}>{item.icon}</div>
@@ -758,7 +760,7 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--foreground)' }}>Tips</h3>
+                <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--foreground)' }}>{t('tips')}</h3>
                 <div className="rounded-lg p-4 space-y-2 text-sm" style={{ 
                   backgroundColor: 'var(--card)',
                   borderColor: 'var(--border)',
@@ -766,10 +768,10 @@ const MermaidComponent: React.FC<MermaidComponentProps> = ({ chart }) => {
                   borderStyle: 'solid',
                   color: 'var(--foreground)'
                 }}>
-                  <p>💡 Use the <strong className="font-semibold">FIT</strong> button to automatically scale the diagram to fit your screen</p>
-                  <p>💡 Switch to the <strong className="font-semibold">Code</strong> tab to view and copy the Mermaid source</p>
-                  <p>💡 On mobile, use two fingers to pinch zoom for precise control</p>
-                  <p>💡 Press <kbd className="px-2 py-0.5 rounded text-xs" style={{ backgroundColor: 'var(--muted)' }}>F</kbd> for distraction-free fullscreen mode</p>
+                  <p>💡 {t.rich('tip.fit', { b: (chunks) => <strong className="font-semibold">{chunks}</strong> })}</p>
+                  <p>💡 {t.rich('tip.code', { b: (chunks) => <strong className="font-semibold">{chunks}</strong> })}</p>
+                  <p>💡 {t('tip.pinch')}</p>
+                  <p>💡 {t.rich('tip.fullscreen', { kbd: (chunks) => <kbd className="px-2 py-0.5 rounded text-xs" style={{ backgroundColor: 'var(--muted)' }}>{chunks}</kbd> })}</p>
                 </div>
               </div>
             </div>

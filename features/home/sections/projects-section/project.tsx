@@ -1,14 +1,17 @@
 "use client";
 
 import { m } from "motion/react";
-import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
-import { projects as allProjects } from "@/lib/data/projects/projects-list";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { projects as allProjects, getProjectDescription } from "@/lib/data/projects/projects-list";
 import type { Project } from "@/types/project";
 import { SectionHeading } from "@/features/home/components/section-heading";
 import { Reveal } from "@/features/home/components/reveal";
 
 function StatusBadge({ status }: { status: boolean }) {
+  const t = useTranslations("home.projects");
+
   return (
     <span className="inline-flex items-center gap-1.5 font-mono text-xs">
       <span
@@ -16,13 +19,16 @@ function StatusBadge({ status }: { status: boolean }) {
         aria-hidden
       />
       <span className={status ? "text-primary" : "text-muted-foreground"}>
-        {status ? "live" : "archived"}
+        {status ? t("live") : t("archived")}
       </span>
     </span>
   );
 }
 
 function Row({ project, index }: { project: Project; index: number }) {
+  const t = useTranslations("home.projects");
+  const locale = useLocale();
+
   return (
     <m.div
       initial={{ opacity: 0, x: -16 }}
@@ -41,16 +47,18 @@ function Row({ project, index }: { project: Project; index: number }) {
           {String(index + 1).padStart(2, "0")}
         </span>
         <div className="min-w-0">
-          <h3 className="font-display text-xl font-semibold tracking-tight transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary sm:text-2xl">
+          <h3 className="font-display text-xl font-semibold tracking-tight transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary rtl:group-hover:-translate-x-1 sm:text-2xl">
             {project.title}
           </h3>
-          <p className="mt-1 font-mono text-sm text-muted-foreground">{project.description}</p>
+          <p className="mt-1 font-mono text-sm text-muted-foreground">
+            {getProjectDescription(project, locale)}
+          </p>
         </div>
         <div className="flex items-center gap-4">
           <span className="hidden sm:inline-flex">
             <StatusBadge status={project.status} />
           </span>
-          <ArrowUpRight className="h-4 w-4 shrink-0 font-pixel text-xl text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+          <ArrowUpRight className="rtl-flip h-4 w-4 shrink-0 font-pixel text-xl text-muted-foreground transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary rtl:group-hover:-translate-x-0.5" />
         </div>
       </Link>
     </m.div>
@@ -58,6 +66,9 @@ function Row({ project, index }: { project: Project; index: number }) {
 }
 
 export default function ProjectSection() {
+  const t = useTranslations("home.projects");
+  const locale = useLocale();
+
   const featured = allProjects[0];
   const rows = allProjects.slice(1, 4);
 
@@ -66,14 +77,14 @@ export default function ProjectSection() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <Reveal>
           <SectionHeading
-            cmd="ls projects/"
-            title="Selected work."
+            cmd={t("cmd")}
+            title={t("title")}
             right={
               <Link
                 href="/projects"
                 className="inline-flex items-center gap-2 font-pixel text-xl text-muted-foreground transition-colors hover:text-primary"
               >
-                view all <ArrowRight className="h-4 w-4" />
+                {t("viewAll")} <ArrowRight className="rtl-flip h-4 w-4" />
               </Link>
             }
           />
@@ -89,14 +100,14 @@ export default function ProjectSection() {
                   <StatusBadge status={featured.status} />
                 </div>
                 <p className="mt-4 max-w-2xl font-mono text-[15px] leading-relaxed text-muted-foreground">
-                  {featured.description}
+                  {getProjectDescription(featured, locale)}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-6 font-pixel text-xl">
                   <Link
                     href={`/projects/${featured.slug}`}
-                    className="inline-flex items-center gap-1.5 transition-all hover:translate-x-0.5 hover:text-primary"
+                    className="inline-flex items-center gap-1.5 transition-all hover:translate-x-0.5 hover:text-primary rtl:hover:-translate-x-0.5"
                   >
-                    case study <ArrowRight className="h-4 w-4" />
+                    {t("caseStudy")} <ArrowRight className="rtl-flip h-4 w-4" />
                   </Link>
                   {featured.demoUrl && (
                     <a
@@ -105,7 +116,7 @@ export default function ProjectSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary"
                     >
-                      live demo <ArrowUpRight className="h-4 w-4" />
+                      {t("liveDemo")} <ArrowUpRight className="rtl-flip h-4 w-4" />
                     </a>
                   )}
                   {featured.githubUrl && (
@@ -115,7 +126,7 @@ export default function ProjectSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary"
                     >
-                      source <ArrowUpRight className="h-4 w-4" />
+                      {t("source")} <ArrowUpRight className="rtl-flip h-4 w-4" />
                     </a>
                   )}
                 </div>

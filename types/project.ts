@@ -6,6 +6,8 @@ export interface Project {
   id: number
   title: string
   description: string
+  /** Persian description; falls back to `description` when missing. */
+  descriptionFa?: string
   image: string
   tags: string[]
   type: ProjectType
@@ -83,4 +85,23 @@ export interface ProjectData {
     github: string
     caseStudy: string
   }
+}
+
+/**
+ * Persian fields for the case-study page UI. Anything omitted here falls back
+ * to the English data at render time (see getProjectData). Sections the page
+ * does not render (processFlow, projectImages, challenges, results, …) stay
+ * English-only for now.
+ */
+export interface ProjectDataFa {
+  tagline: string
+  duration: string
+  role: string
+  status: string
+  quickSummary: {
+    problem: { title: string; detailed: string }
+    solution: { title: string; detailed: string }
+    impact: { title: string; detailed: string }
+  }
+  keyFeatures: string[]
 }

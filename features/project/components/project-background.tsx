@@ -5,7 +5,7 @@ import PixelBlastLite from "@/components/PixelBlastLite";
 
 export default function ProjectBackground() {
   return (
-    <div className="fixed inset-0 z-0" aria-label="Projects page background">
+    <div className="fixed inset-0 z-0" aria-hidden="true">
       <PixelBlast
         variant="square"
         pixelSize={5}

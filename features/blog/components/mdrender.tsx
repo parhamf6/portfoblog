@@ -6,12 +6,22 @@ import { nightOwl  } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 import { Copy, CodeSimple, Terminal } from '@phosphor-icons/react';
+import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
+
+function MermaidLoading() {
+  const t = useTranslations('blog.md');
+  return (
+    <div className="flex items-center justify-center p-8 bg-card ">
+      <div className="text-muted-foreground">{t('loadingDiagram')}</div>
+    </div>
+  );
+}
 
 // Dynamically import Mermaid component to avoid SSR issues
 const Mermaid = dynamic(() => import('./MermaidComponent'), { 
   ssr: false,
-  loading: () => <div className="flex items-center justify-center p-8 bg-card "><div className="text-muted-foreground">Loading diagram...</div></div>
+  loading: () => <MermaidLoading />
 });
 
 interface MarkdownRendererProps {
@@ -28,6 +38,7 @@ const CodeBlock = React.memo(({
   language: string; 
 }) => {
   const [isCopied, setIsCopied] = React.useState(false);
+  const t = useTranslations('blog.md');
   
   const handleCopy = async () => {
     try {
@@ -72,7 +83,7 @@ const CodeBlock = React.memo(({
   };
 
   return (
-    <div className="relative group my-8">
+    <div className="relative group my-8" dir="ltr">
       {/* Header with language badge and copy button */}
       <div className="flex items-center justify-between bg-[oklch(0.18_0.02_260)] border border-[oklch(0.25_0.01_260)] px-4 py-3 rounded-t-lg">
         <div className="flex items-center space-x-2">
@@ -94,12 +105,12 @@ const CodeBlock = React.memo(({
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
-              <span className="text-xs font-medium">Copied!</span>
+              <span className="text-xs font-medium">{t('copied')}</span>
             </>
           ) : (
             <>
               <Copy size={14} />
-              <span className="text-xs font-medium">Copy</span>
+              <span className="text-xs font-medium">{t('copy')}</span>
             </>
           )}
         </button>
@@ -154,7 +165,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
         // Handle Mermaid diagrams
         if (language === 'mermaid') {
           return (
-            <div className="my-8">
+            <div className="my-8" dir="ltr">
               <Mermaid chart={codeString} />
             </div>
           );
@@ -186,8 +197,8 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
           >
             {children}
           </h1>
-          {/* Enhanced underline with gradient */}
-          <div className="h-1 bg-gradient-to-r from-[oklch(0.85_0.19_100)] via-[oklch(65.065%_0.2302_27.077)] to-transparent rounded-full w-24"></div>
+          {/* Enhanced underline with gradient (mirrored in RTL via .rtl-flip) */}
+          <div className="h-1 bg-gradient-to-r from-[oklch(0.85_0.19_100)] via-[oklch(65.065%_0.2302_27.077)] to-transparent rounded-full w-24 rtl-flip"></div>
         </div>
       );
     },
@@ -203,7 +214,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
           >
             {children}
           </h2>
-          <div className="h-0.5 bg-gradient-to-r from-[oklch(0.85_0.19_100)] to-transparent rounded-full w-16"></div>
+          <div className="h-0.5 bg-gradient-to-r from-[oklch(0.85_0.19_100)] to-transparent rounded-full w-16 rtl-flip"></div>
         </div>
       );
     },
@@ -259,11 +270,11 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
       const isOrdered = props.node?.parent?.tagName === 'ol';
       
       return (
-        <li className={`ml-6 relative ${isOrdered ? 'counter-increment-list' : ''}`}>
+        <li className={`ms-6 relative ${isOrdered ? 'counter-increment-list' : ''}`}>
           {isOrdered ? (
-            <span className="absolute -left-6 top-0 text-[oklch(0.85_0.19_100)] font-semibold text-sm counter-content"></span>
+            <span className="absolute -start-6 top-0 text-[oklch(0.85_0.19_100)] font-semibold text-sm counter-content"></span>
           ) : (
-            <span className="absolute -left-6 top-1 w-2 h-2 bg-[oklch(0.85_0.19_100)] rounded-full"></span>
+            <span className="absolute -start-6 top-1 w-2 h-2 bg-[oklch(0.85_0.19_100)] rounded-full"></span>
           )}
           {children}
         </li>
@@ -271,8 +282,8 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
     },
     // Enhanced blockquote styling
     blockquote: ({ children }: any) => (
-      <blockquote className="border-l-4 border-[oklch(0.85_0.19_100)] pl-6 py-4 mb-6 bg-[oklch(0.18_0.02_260)] text-[oklch(0.85_0.01_260)] italic rounded-r-lg relative">
-        <div className="absolute top-2 left-2 text-[oklch(0.85_0.19_100)] text-4xl leading-none opacity-30">"</div>
+      <blockquote className="border-s-4 border-[oklch(0.85_0.19_100)] ps-6 py-4 mb-6 bg-[oklch(0.18_0.02_260)] text-[oklch(0.85_0.01_260)] italic rounded-e-lg relative">
+        <div className="absolute top-2 start-2 text-[oklch(0.85_0.19_100)] text-4xl leading-none opacity-30">"</div>
         <div className="relative z-10">
           {children}
         </div>
@@ -298,7 +309,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
       <tr className="hover:bg-[oklch(0.2_0.02_260)] transition-colors">{children}</tr>
     ),
     th: ({ children }: any) => (
-      <th className="px-6 py-4 text-left text-xs font-semibold text-[oklch(0.9_0.005_260)] uppercase tracking-wider">
+      <th className="px-6 py-4 text-start text-xs font-semibold text-[oklch(0.9_0.005_260)] uppercase tracking-wider">
         {children}
       </th>
     ),

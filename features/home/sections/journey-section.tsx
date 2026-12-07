@@ -1,40 +1,43 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { SectionHeading } from "@/features/home/components/section-heading";
 import { Reveal } from "@/features/home/components/reveal";
 
-const education = [
-  {
-    title: "Bachelor of Molecular Biology",
-    place: "University of Sciences",
-    period: "2024 — present",
-  },
-  {
-    title: "Development skills",
-    place: "University of books & the internet",
-    period: "2020 — present",
-  },
-];
-
-const career = [
-  {
-    title: "Full-Stack Developer",
-    place: "Freelance",
-    period: "2022 — present",
-  },
-];
-
 export default function JourneySection() {
+  const t = useTranslations("home.journey");
+
+  const education = [
+    {
+      title: t("education.degree"),
+      place: t("education.degreePlace"),
+      period: t("education.degreePeriod"),
+    },
+    {
+      title: t("education.skills"),
+      place: t("education.skillsPlace"),
+      period: t("education.skillsPeriod"),
+    },
+  ];
+
+  const career = [
+    {
+      title: t("career.role"),
+      place: t("career.rolePlace"),
+      period: t("career.rolePeriod"),
+    },
+  ];
+
   return (
     <section id="journey" className="scroll-mt-24 py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <Reveal>
-          <SectionHeading cmd="history" title="The path so far." />
+          <SectionHeading cmd={t("cmd")} title={t("title")} />
 
           <div className="mt-12 grid gap-12 md:grid-cols-2">
             {[
-              { label: "education", items: education },
-              { label: "career", items: career },
+              { label: t("educationLabel"), items: education },
+              { label: t("careerLabel"), items: career },
             ].map((group) => (
               <div key={group.label}>
                 <p className="border-b border-border pb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">

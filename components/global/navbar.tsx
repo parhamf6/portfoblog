@@ -1,18 +1,21 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { GithubLogoIcon, Envelope } from "@phosphor-icons/react";
+import { Link, usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { GithubLogoIcon, TelegramLogo } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/global/theme-toggle";
-
-const navLinks = [
-  { name: "projects", href: "/projects" },
-  { name: "blog", href: "/blogs" },
-];
+import { LanguageSwitcher } from "@/components/global/language-switcher";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const t = useTranslations("global.nav");
+  const socials = useTranslations("global.socials");
+
+  const navLinks = [
+    { key: "projects", href: "/projects" },
+    { key: "blog", href: "/blogs" },
+  ] as const;
 
   const isActive = (href: string) => pathname.startsWith(href);
 
@@ -22,7 +25,7 @@ export default function Navbar() {
         {/* Brand */}
         <Link
           href="/"
-          aria-label="Home"
+          aria-label={t("home")}
           className="group flex items-center"
         >
           <img
@@ -50,7 +53,7 @@ export default function Navbar() {
                 </span>
               )}
               <span className="opacity-50">./</span>
-              {link.name}
+              {t(link.key)}
             </Link>
           ))}
 
@@ -60,18 +63,23 @@ export default function Navbar() {
             href="https://github.com/parhamf6"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
+            aria-label={socials("github")}
+            title={socials("github")}
             className="flex h-8 items-center justify-center px-2 text-muted-foreground transition-colors hover:text-primary"
           >
             <GithubLogoIcon className="h-4 w-4" />
           </a>
           <a
-            href="mailto:parhamfdev@proton.me"
-            aria-label="Email"
+            href="https://t.me/parhamfdev"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={socials("telegram")}
+            title={socials("telegram")}
             className="flex h-8 items-center justify-center px-2 text-muted-foreground transition-colors hover:text-primary"
           >
-            <Envelope className="h-4 w-4" />
+            <TelegramLogo className="h-4 w-4" />
           </a>
+          <LanguageSwitcher />
           <ThemeToggle />
         </nav>
       </div>

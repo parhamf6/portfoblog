@@ -1,19 +1,17 @@
 "use client";
 
-import Link from "next/link";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { ArrowRight } from "@phosphor-icons/react";
-import { BlogPosts } from "@/lib/data/blogs/blogs-list";
+import { Link } from "@/i18n/navigation";
+import { BlogPosts, getPostDescription, getPostTitle } from "@/lib/data/blogs/blogs-list";
 import { SectionHeading } from "@/features/home/components/section-heading";
 import { Reveal } from "@/features/home/components/reveal";
 
-const formatDate = (dateString: string) =>
-  new Date(dateString).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-
 export default function BlogSection() {
+  const t = useTranslations("home.blog");
+  const locale = useLocale();
+  const format = useFormatter();
+
   const posts = [...BlogPosts]
     .sort(
       (a, b) =>
@@ -26,14 +24,14 @@ export default function BlogSection() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <Reveal>
           <SectionHeading
-            cmd="tail -2 notes/"
-            title="Latest notes."
+            cmd={t("cmd")}
+            title={t("title")}
             right={
               <Link
                 href="/blogs"
                 className="inline-flex items-center gap-2 font-pixel text-xl text-muted-foreground transition-colors hover:text-primary"
               >
-                all notes <ArrowRight className="h-4 w-4" />
+                {t("allNotes")} <ArrowRight className="rtl-flip h-4 w-4" />
               </Link>
             }
           />
@@ -52,18 +50,24 @@ export default function BlogSection() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-display text-xl font-semibold tracking-tight transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary sm:text-2xl">
-                    {post.title}
+                  <h3 className="font-display text-xl font-semibold tracking-tight transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary rtl:group-hover:-translate-x-1 sm:text-2xl">
+                    {getPostTitle(post, locale)}
                   </h3>
                   <p className="mt-1 line-clamp-2 font-mono text-sm text-muted-foreground">
-                    {post.description}
+                    {getPostDescription(post, locale)}
                   </p>
                 </div>
-                <div className="text-right font-mono text-sm text-muted-foreground">
+                <div className="text-end font-mono text-sm text-muted-foreground">
                   <time dateTime={post.meta.publishedDate}>
-                    {formatDate(post.meta.publishedDate)}
+                    {format.dateTime(new Date(post.meta.publishedDate), {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
                   </time>
-                  <div className="text-xs opacity-70">{post.meta.readingTime} min read</div>
+                  <div className="text-xs opacity-70">
+                    {t("minRead", {count: post.meta.readingTime ?? 0})}
+                  </div>
                 </div>
               </Link>
             ))}

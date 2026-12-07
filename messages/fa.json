@@ -1,21 +1,423 @@
 {
-    "global":{
-        "sitenName": "پورتفوبلاگ من",
-        "nav": {
-            "home":"خانه",
-            "blog":"بلاگ",
-            "projects":"پروژه ها",
-            "about":"درباره",
-            "contact":"ارتباط"
-        }
+  "metadata": {
+    "title": "پرهام فراتی — توسعه‌دهنده و زیست‌شناس",
+    "description": "توسعه‌دهنده‌ای خودآموخته، زیست‌شناس مولکولی و علاقه‌مند به فناوری. ابزارهای کاربردی می‌سازم و یادداشت‌های صادقانه می‌نویسم — نیمی رزومه، نیمی دفترچه یادداشت.",
+    "siteName": "پرهام فراتی"
+  },
+  "global": {
+    "siteName": "پورتفوبلاگ من",
+    "nav": {
+      "home": "خانه",
+      "blog": "بلاگ",
+      "projects": "پروژه‌ها",
+      "about": "درباره",
+      "contact": "ارتباط"
     },
-    "home":{
-        "hero":{
-            "heading":"فکر ساختن انتشار",
-            "pareagraph":"",
-            "cta1":"بخونید درباره چیز هایی که یاد گرفتم " ,
-            "cta1arrow":"←",
-            "cta2":"استفاده کنید از چیز هایی که دارم میسازم"
-        }
+    "footer": {
+      "bioRole": "— توسعه‌دهنده و زیست‌شناس",
+      "bio": "ابزارهای کاربردی می‌سازم و درباره‌ی هر چه یاد می‌گیرم یادداشت صادقانه می‌نویسم. نیمی رزومه، نیمی دفترچه یادداشت.",
+      "sitemap": "نقشه‌ی سایت",
+      "builtWith": "ساخته‌شده با عشق، قهوه و کمکی از هوش مصنوعی",
+      "curious": "برای کنجکاوها",
+      "navAria": "پانوشت",
+      "easterEggAria": "تخم‌مرغ عید پاک"
+    },
+    "languageSwitch": "تغییر زبان",
+    "socials": {
+      "github": "گیت‌هاب",
+      "telegram": "تلگرام",
+      "email": "ایمیل"
     }
+  },
+  "home": {
+    "hero": {
+      "terminal": "~/portfolio $ whoami",
+      "name": "پرهام",
+      "surname": "فراتی",
+      "role": "توسعه‌دهنده · زیست‌شناس مولکولی · علاقه‌مند به فناوری",
+      "tagline": "توسعه‌دهنده‌ای خودآموخته که ابزارهای کاربردی می‌سازد و درباره‌ی هر چه یاد می‌گیرد یادداشت‌های صادقانه می‌نویسد — نیمی رزومه، نیمی دفترچه یادداشت.",
+      "resume": "resume.pdf",
+      "sayHi": "سلامی برسون",
+      "busy": "این روزها درگیر هستم",
+      "scroll": "اسکرول"
+    },
+    "about": {
+      "cmd": "whoami",
+      "title": "توسعه‌دهنده و زیست‌شناس، سازنده متن‌باز.",
+      "p1": "من توسعه‌دهنده‌ای خودآموخته‌ام با مأموریتی بلندمدت برای عمیق فهمیدن برنامه‌نویسی، طراحی و یادگیری. روزها زیست‌شناسی مولکولی یاد میگیرم و شب‌ها کد میزنم.",
+      "p2": "اینجا کدهای که نوشتم، نوشته‌های صادقانه و ابزارهای دست‌ساز می‌بینی — اکثرا متن‌باز، همه در حال تکامل. این یک محصول تمام‌شده نیست بلکه یک چیز زنده است.",
+      "locationLabel": "موقعیت",
+      "emailLabel": "ایمیل",
+      "statusLabel": "وضعیت",
+      "focusLabel": "تمرکز",
+      "location": "تهران، ایران",
+      "status": "پذیرای صحبت",
+      "focus": "برنامه نویسی جنرال · امنیت وب · متن‌باز"
+    },
+    "stack": {
+      "cmd": "which stack",
+      "title": "ابزارهایی که سراغشان می‌روم.",
+      "primary": "اصلی",
+      "frontend": "فرانت‌اند",
+      "backend": "بک‌اند",
+      "toolsDevops": "ابزار و دواپس"
+    },
+    "journey": {
+      "cmd": "history",
+      "title": "مسیری که تا امروز آمده‌ام.",
+      "educationLabel": "تحصیلات",
+      "careerLabel": "کار",
+      "education": {
+        "degree": "کارشناسی زیست‌شناسی مولکولی",
+        "degreePlace": "دانشگاه آزاد",
+        "degreePeriod": "۲۰۲۴ تا امروز",
+        "skills": "مهارت‌های برنامه نویسی",
+        "skillsPlace": "دانشگاهی از کتاب‌ها و اینترنت",
+        "skillsPeriod": "۲۰۲۰ تا امروز"
+      },
+      "career": {
+        "role": "توسعه‌دهنده فول‌استک",
+        "rolePlace": "فریلنسر",
+        "rolePeriod": "۲۰۲۲ تا امروز"
+      }
+    },
+    "projects": {
+      "cmd": "ls projects/",
+      "title": "کارهای منتخب.",
+      "viewAll": "همه",
+      "caseStudy": "بررسی پروژه",
+      "liveDemo": "دموی زنده",
+      "source": "کد منبع",
+      "live": "فعال",
+      "archived": "بایگانی"
+    },
+    "blog": {
+      "cmd": "tail -2 notes/",
+      "title": "تازه‌ترین یادداشت‌ها.",
+      "allNotes": "همه یادداشت‌ها",
+      "minRead": "{count} دقیقه مطالعه"
+    },
+    "toc": {
+      "about": "درباره",
+      "stack": "ابزارها",
+      "projects": "پروژه‌ها",
+      "blog": "بلاگ",
+      "journey": "مسیر"
+    },
+    "tocAria": "بخش‌ها",
+    "tocShort": {
+      "about": "درباره",
+      "stack": "ابزار",
+      "projects": "کار",
+      "blog": "بلاگ",
+      "journey": "مسیر"
+    }
+  },
+  "blog": {
+    "index": {
+      "cmd": "cat notes.md",
+      "title": "دفترچه یادداشت",
+      "subtitle": "یادداشت‌ها، آموزش‌ها و داستان پشت پروژه‌ها.",
+      "searchPlaceholder": "جست‌وجوی یادداشت‌ها...",
+      "searchAria": "جست‌وجوی یادداشت‌ها",
+      "clearSearch": "پاک کردن جست‌وجو",
+      "bookmarks": "نشان‌شده‌ها ({count})",
+      "bookmark": "افزودن نشانک",
+      "removeBookmark": "حذف نشانک",
+      "minRead": "{count} دقیقه مطالعه",
+      "noBookmarks": "هنوز یادداشت نشان‌شده‌ای ندارید.",
+      "noMatches": "هیچ یادداشتی با «{query}» پیدا نشد.",
+      "readAria": "خواندن {title}"
+    },
+    "post": {
+      "allNotes": "همه یادداشت‌ها",
+      "moreNotes": "یادداشت‌های بیشتر",
+      "minRead": "{count} دقیقه مطالعه",
+      "relatedCmd": "grep -l related notes/",
+      "keepReading": "ادامه‌ی مطالعه"
+    },
+    "share": {
+      "share": "اشتراک",
+      "shareArticle": "این مقاله را به اشتراک بگذارید",
+      "choosePlatform": "پلتفرم‌تان را انتخاب کنید",
+      "linkCopied": "لینک کپی شد!",
+      "email": "ایمیل",
+      "copyLink": "کپی لینک",
+      "emailBody": "این مقاله را ببینید: {url}"
+    },
+    "mermaid": {
+      "diagram": "نمودار",
+      "code": "کد Mermaid",
+      "codeTab": "کد",
+      "rendering": "در حال ترسیم نمودار...",
+      "help": "راهنما",
+      "tips": "نکته‌ها",
+      "keyboardShortcuts": "میان‌برهای صفحه‌کلید",
+      "mouseTouch": "کنترل ماوس و لمس",
+      "zoomIn": "بزرگ‌نمایی",
+      "zoomOut": "کوچک‌نمایی",
+      "reset": "بازنشانی",
+      "fullscreen": "تمام‌صفحه",
+      "download": "دانلود",
+      "fit": "تناسب",
+      "fitButton": "تناسب",
+      "downloadSvg": "دانلود SVG",
+      "copy": "کپی",
+      "copied": "کپی شد!",
+      "errorTitle": "خطا در ترسیم نمودار",
+      "errorFallback": "ترسیم نمودار ناموفق بود",
+      "shortcut": {
+        "zoomWithWheel": "بزرگ‌نمایی با چرخ ماوس",
+        "resetView": "بازنشانی نما",
+        "fitToScreen": "تناسب با صفحه",
+        "panDiagram": "جابه‌جایی نمودار",
+        "panFaster": "جابه‌جایی سریع‌تر",
+        "showHelp": "نمایش راهنما"
+      },
+      "mouse": {
+        "clickDrag": "کلیک و کشیدن",
+        "clickDragDesc": "جابه‌جایی در اطراف نمودار",
+        "ctrlScroll": "Ctrl + چرخ ماوس",
+        "ctrlScrollDesc": "بزرگ‌نمایی و کوچک‌نمایی روان",
+        "pinch": "حرکت دو انگشتی",
+        "pinchDesc": "بزرگ‌نمایی روی دستگاه‌های لمسی",
+        "touchDrag": "لمس و کشیدن",
+        "touchDragDesc": "جابه‌جایی روی موبایل"
+      },
+      "tip": {
+        "fit": "از دکمه‌ی <b>تناسب</b> استفاده کنید تا نمودار به‌طور خودکار با صفحه‌ی شما متناسب شود",
+        "code": "به تب <b>کد</b> بروید تا کد منبع Mermaid را ببینید و کپی کنید",
+        "pinch": "روی موبایل با دو انگشت پینچ کنید تا بزرگ‌نمایی دقیق‌تری داشته باشید",
+        "fullscreen": "برای حالت تمام‌صفحه‌ی بدون حواس‌پرتی <kbd>F</kbd> را فشار دهید"
+      }
+    },
+    "md": {
+      "copy": "کپی",
+      "copied": "کپی شد!",
+      "loadingDiagram": "در حال بارگذاری نمودار..."
+    },
+    "quote": {
+      "title": "ساخت و اشتراک‌گذاری نقل‌قول",
+      "tabs": {
+        "preview": "پیش‌نمایش",
+        "customize": "سفارشی‌سازی",
+        "text": "متن"
+      },
+      "longQuoteWarning": "⚠️ این نقل‌قول بسیار بلند است. ممکن است تصویر به‌درستی رندر نشود.",
+      "longQuoteHint": "برای بهترین نتیجه، نقل‌قول را کوتاه‌تر کنید.",
+      "emptyPreview": "برای ساخت نقل‌قول، متنی را از مقاله انتخاب کنید",
+      "downloadImage": "دانلود تصویر",
+      "copied": "کپی شد!",
+      "copyText": "کپی متن",
+      "shareToSocial": "اشتراک‌گذاری در شبکه‌های اجتماعی",
+      "platforms": {
+        "twitter": "Twitter",
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "pinterest": "Pinterest",
+        "instagram": "Instagram"
+      },
+      "instagramAlert": "اینستاگرام از اشتراک‌گذاری مستقیم پشتیبانی نمی‌کند. لطفاً تصویر را دانلود کنید و دستی به اشتراک بگذارید.",
+      "colorTheme": "تم رنگی",
+      "themes": {
+        "solarFlare": "شعله‌ی خورشیدی",
+        "emberGlow": "درخشش اخگر",
+        "minimal": "مینیمال"
+      },
+      "custom": "سفارشی",
+      "backgroundColor": "رنگ پس‌زمینه",
+      "textColor": "رنگ متن",
+      "patternOverlay": "بافت پس‌زمینه",
+      "patterns": {
+        "none": "بدون بافت",
+        "dots": "نقطه‌ای",
+        "lines": "خطی",
+        "grid": "شبکه‌ای"
+      },
+      "layoutStyle": "سبک چیدمان",
+      "layouts": {
+        "classic": "کلاسیک",
+        "minimal": "مینیمال",
+        "centered": "وسط‌چین"
+      },
+      "fontFamily": "خانواده‌ی فونت",
+      "fonts": {
+        "sans": "Sans",
+        "serif": "Serif",
+        "mono": "Mono"
+      },
+      "aspectRatio": "نسبت تصویر",
+      "aspectRatios": {
+        "square": "مربع",
+        "instagram": "Instagram",
+        "twitter": "Twitter",
+        "pinterest": "Pinterest"
+      },
+      "addWatermark": "افزودن واترمارک",
+      "watermarkPlaceholder": "متن واترمارک را وارد کنید",
+      "quoteText": "متن نقل‌قول",
+      "quotePlaceholder": "متن نقل‌قول خود را اینجا بنویسید یا ویرایش کنید...",
+      "characters": "{count} کاراکتر",
+      "author": "نویسنده",
+      "authorPlaceholder": "نام نویسنده",
+      "source": "منبع",
+      "sourcePlaceholder": "منبع / وب‌سایت",
+      "quickActions": "اقدام‌های سریع"
+    }
+  },
+  "notFound": {
+    "title": "صفحه پیدا نشد",
+    "message": "صفحه‌ای که دنبالش بودید به نظر در خلأ گم شده. بیایید شما را به مسیر برگردانیم.",
+    "goHome": "بازگشت به خانه",
+    "browseBlog": "گشت‌وگذار در بلاگ",
+    "goBack": "بازگشت به صفحه‌ی قبل"
+  },
+  "projects": {
+    "index": {
+      "cmd": "ls projects/",
+      "title": "همه پروژه‌ها",
+      "subtitle": "کلیاتی از چیزهایی که ساخته‌ام — ابزارها، آزمایش‌ها و وسواس‌های دیرینه.",
+      "searchPlaceholder": "جست‌وجوی پروژه‌ها...",
+      "searchAria": "جست‌وجوی پروژه‌ها",
+      "clearSearch": "پاک کردن جست‌وجو",
+      "noMatches": "هیچ پروژه‌ای با «{query}» پیدا نشد.",
+      "type": {
+        "webapp": "وب‌اپ",
+        "playbook": "پلی‌بوک",
+        "plugin": "افزونه",
+        "other": "سایر"
+      }
+    },
+    "page": {
+      "allProjects": "همه پروژه‌ها",
+      "backToProjects": "بازگشت به پروژه‌ها",
+      "status": "وضعیت",
+      "duration": "مدت",
+      "role": "نقش",
+      "stack": "فناوری‌ها",
+      "liveDemo": "دموی زنده",
+      "source": "کد منبع",
+      "live": "فعال",
+      "quickSummary": "خلاصه‌ی سریع",
+      "problem": "مسئله",
+      "solution": "راه‌حل",
+      "impact": "نتیجه",
+      "keyFeatures": "قابلیت‌های کلیدی",
+      "summaryCmd": "head summary.md",
+      "featuresCmd": "cat features.txt",
+      "ctaTitle": "مایلید با هم کار کنیم؟",
+      "ctaBody": "همیشه برای گفت‌وگو درباره‌ی فرصت‌های تازه و پروژه‌های جذاب بازم. بیایید با هم چیزی شگفت‌انگیز بسازیم.",
+      "ctaButton": "تماس بگیرید"
+    }
+  },
+  "wellDone": {
+    "common": {
+      "go-back": "بازگشت",
+      "back-aria-label": "بازگشت"
+    },
+    "guess": {
+      "title": "🎯 عدد را حدس بزن!",
+      "start-message": "عددی بین ۱ و ۱۰۰ حدس بزن!",
+      "invalid-number": "لطفاً یک عدد معتبر بین ۱ و ۱۰۰ وارد کن",
+      "correct": "🎉 درست بود! در {attempts} تلاش پیدایش کردی!",
+      "too-low": "📈 خیلی کم است! بزرگ‌تر حدس بزن. (تلاش {attempts})",
+      "too-high": "📉 خیلی زیاد است! کوچک‌تر حدس بزن. (تلاش {attempts})",
+      "placeholder": "حدست را وارد کن",
+      "guess-button": "حدس بزن!",
+      "exit-hint": "برای خروج ESC را بزن",
+      "exit-submit-hint": "برای خروج ESC و برای ثبت Enter را بزن"
+    },
+    "rps": {
+      "title": "🎮 سنگ، کاغذ، قیچی",
+      "score": "شما: {playerScore} | کامپیوتر: {computerScore}",
+      "win": "🎉 شما بردید!",
+      "lose": "💥 شما باختید!",
+      "tie": "🤝 مساوی شد!",
+      "hint": "روی دکمه‌ها کلیک کن یا کلیدهای ۱، ۲ و ۳ را بزن | ESC برای خروج"
+    },
+    "typing": {
+      "title": "⌨️ آزمون سرعت تایپ",
+      "wpm": "WPM:",
+      "accuracy": "دقت:",
+      "placeholder-start": "از اینجا تایپ را شروع کن...",
+      "placeholder-done": "آزمون تمام شد! برای خروج ESC را بزن",
+      "complete": "🎉 آزمون کامل شد!",
+      "exit-hint": "برای خروج ESC را بزن",
+      "sentence-1": "روباه قهوه‌ایِ سریع از روی سگ تنبل می‌پرد",
+      "sentence-2": "JavaScript زبانی همه‌کاره برای برنامه‌نویسی است",
+      "sentence-3": "React ساختن رابط‌های کاربری را لذت‌بخش می‌کند",
+      "sentence-4": "TypeScript تایپ ایستا را به JavaScript اضافه می‌کند",
+      "sentence-5": "CSS Grid و Flexbox ابزارهای قدرتمندی برای چیدمان هستند"
+    },
+    "matrix": {
+      "title": "🌐 به ماتریکس خوش آمدی",
+      "hint": "«هی قاشقی وجود ندارد» - برای بازگشت به واقعیت ESC را بزن"
+    },
+    "welcome": {
+      "title": "🚀 به ترمینال تعاملی نمونه‌کار خوش آمدی!",
+      "exploring": "💼 در حال کاوش در فضای کاری دیجیتالِ {name}...",
+      "experience": "✨ این فقط یک نمونه‌کار نیست - یک تجربه است!",
+      "quick-start-title": "🎯 راهنمای شروع سریع:",
+      "quick-start-help": "├── برای دیدن همه‌ی دستورهای موجود \"help\" را تایپ کن",
+      "quick-start-about": "├── برای آشنایی با من \"about\" را امتحان کن",
+      "quick-start-routes": "├── با \"ls\" مسیرهای موجود را ببین",
+      "quick-start-games": "├── بازی‌هایی مثل \"guess\"، \"rps\" یا \"typing\" را امتحان کن",
+      "quick-start-story": "└── برای شنیدن داستان من \"story\" را تایپ کن",
+      "pro-tip": "💡 نکته: برای تکمیل خودکار از TAB و برای مرور تاریخچه از ↑↓ استفاده کن!",
+      "ready": "🎮 آماده‌ی کاوش هستی؟ سفرت را شروع کنیم..."
+    },
+    "messages": {
+      "terminal-cleared": "✨ ترمینال پاک شد! برای دیدن دستورهای موجود \"help\" را تایپ کن.",
+      "navigated": "🎯 با موفقیت به /{route} منتقل شدی",
+      "command-not-found": "❌ دستور پیدا نشد: '{command}'",
+      "did-you-mean": "💡 منظورت این بود: {suggestions}؟",
+      "type-help": "📚 برای دیدن همه‌ی دستورهای موجود \"help\" را تایپ کن"
+    },
+    "terminal": {
+      "processing": "در حال پردازش...",
+      "suggestions": "💡 پیشنهادها:",
+      "press-tab": "برای جابه‌جایی میان پیشنهادها TAB را بزن",
+      "placeholder": "یک دستور تایپ کن... (برای شروع \"help\" را امتحان کن)",
+      "online": "آنلاین",
+      "ready": "آماده",
+      "commands-count": "دستورها: {count}"
+    },
+    "footer": {
+      "use": "استفاده از ",
+      "for-history": " برای تاریخچه | ",
+      "history-short": " تاریخچه | ",
+      "for-autocomplete": " برای تکمیل خودکار | ",
+      "autocomplete-short": " تکمیل خودکار | ",
+      "to-exit-games": " برای خروج از بازی‌ها",
+      "exit-short": " خروج"
+    },
+    "commands": {
+      "help": { "description": "نمایش همه‌ی دستورهای موجود همراه با دسته‌بندی‌ها" },
+      "ls": { "description": "نمایش همه‌ی مسیرهای موجود برنامه" },
+      "cd": { "description": "جابه‌جایی میان مسیرهای مختلف برنامه" },
+      "pwd": { "description": "نمایش پوشه‌ی کاری فعلی" },
+      "about": { "description": "اطلاعات شخصی و پیشینه" },
+      "story": { "description": "سفر و داستان شخصی من" },
+      "skills": { "description": "مهارت‌های فنی همراه با سطح تسلط" },
+      "experience": { "description": "سابقه‌ی کاری و دستاوردهای حرفه‌ای" },
+      "projects": { "description": "پروژه‌های شاخص و کارهای نمونه‌کار" },
+      "contact": { "description": "اطلاعات تماس و لینک‌های شبکه‌های اجتماعی" },
+      "resume": { "description": "رزومه و CV حرفه‌ای" },
+      "guess": { "description": "بازی حدس عدد (۱ تا ۱۰۰)" },
+      "rps": { "description": "بازی سنگ، کاغذ، قیچی" },
+      "typing": { "description": "چالش آزمون سرعت تایپ" },
+      "matrix": { "description": "ورود به باران دیجیتال ماتریکس" },
+      "trivia": { "description": "سؤال‌های اطلاعات عمومی فناوری" },
+      "joke": { "description": "جوک تصادفی برنامه‌نویسی" },
+      "quote": { "description": "نقل‌قول الهام‌بخش برنامه‌نویسی" },
+      "fact": { "description": "نکته‌ی جالب درباره‌ی فناوری" },
+      "coffee": { "description": "هنر ASCII قهوه برای سوخت کدنویسی" },
+      "weather": { "description": "اطلاعات آب‌وهوای فعلی" },
+      "time": { "description": "اطلاعات تاریخ و زمان فعلی" },
+      "clear": { "description": "پاک کردن صفحه‌ی ترمینال" },
+      "history": { "description": "نمایش تاریخچه‌ی اخیر دستورها" },
+      "sudo": { "description": "شوخی مخفی - تلاش برای sudo" },
+      "whoami": { "description": "بررسی هویت - من کی هستم؟" }
+    }
+  }
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
 import type { ProjectData } from "@/types/project";
 import ProjectPageCta from "@/features/project/components/projects-end-cta";
@@ -8,28 +9,23 @@ import ProjectPageCta from "@/features/project/components/projects-end-cta";
 function Eyebrow({ cmd }: { cmd: string }) {
   return (
     <p className="font-mono text-sm text-muted-foreground">
-      <span className="text-primary">$</span> {cmd}
+      <span dir="ltr">
+        <span className="text-primary">$</span> {cmd}
+      </span>
     </p>
   );
 }
 
 export const ProjectShowcase: React.FC<{ project: ProjectData }> = ({ project }) => {
+  const t = useTranslations("projects.page");
+  const locale = useLocale();
+
+  const isLive = ["live", "فعال"].includes(project.status.toLowerCase());
+
   const summary = [
-    {
-      label: "problem",
-      title: project.quickSummary.problem.title,
-      detailed: project.quickSummary.problem.detailed,
-    },
-    {
-      label: "solution",
-      title: project.quickSummary.solution.title,
-      detailed: project.quickSummary.solution.detailed,
-    },
-    {
-      label: "impact",
-      title: project.quickSummary.impact.title,
-      detailed: project.quickSummary.impact.detailed,
-    },
+    { label: t("problem"), row: project.quickSummary.problem },
+    { label: t("solution"), row: project.quickSummary.solution },
+    { label: t("impact"), row: project.quickSummary.impact },
   ];
 
   return (
@@ -40,8 +36,8 @@ export const ProjectShowcase: React.FC<{ project: ProjectData }> = ({ project })
           href="/projects"
           className="inline-flex items-center gap-2 font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
         >
-          <ArrowLeft className="h-4 w-4" />
-          all projects
+          <ArrowLeft className="rtl-flip h-4 w-4" />
+          {t("allProjects")}
         </Link>
 
         {/* Header */}
@@ -58,8 +54,8 @@ export const ProjectShowcase: React.FC<{ project: ProjectData }> = ({ project })
         {/* Meta */}
         <dl className="mt-10 divide-y divide-border border-y border-border font-mono text-sm">
           <div className="grid grid-cols-[100px_1fr] items-baseline gap-4 py-4">
-            <dt className="text-muted-foreground">status</dt>
-            {project.status.toLowerCase() === "live" ? (
+            <dt className="text-muted-foreground">{t("status")}</dt>
+            {isLive ? (
               <dd className="flex items-center gap-2">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" aria-hidden />
                 <span className="text-green-500">{project.status}</span>
@@ -69,16 +65,16 @@ export const ProjectShowcase: React.FC<{ project: ProjectData }> = ({ project })
             )}
           </div>
           <div className="grid grid-cols-[100px_1fr] items-baseline gap-4 py-4">
-            <dt className="text-muted-foreground">duration</dt>
+            <dt className="text-muted-foreground">{t("duration")}</dt>
             <dd>{project.duration}</dd>
           </div>
           <div className="grid grid-cols-[100px_1fr] items-baseline gap-4 py-4">
-            <dt className="text-muted-foreground">role</dt>
+            <dt className="text-muted-foreground">{t("role")}</dt>
             <dd>{project.role}</dd>
           </div>
           <div className="grid grid-cols-[100px_1fr] items-baseline gap-4 py-4">
-            <dt className="text-muted-foreground">stack</dt>
-            <dd className="text-muted-foreground">{project.techStack.join(" · ")}</dd>
+            <dt className="text-muted-foreground">{t("stack")}</dt>
+            <dd className="text-muted-foreground" dir="ltr">{project.techStack.join(" · ")}</dd>
           </div>
         </dl>
 
@@ -91,7 +87,7 @@ export const ProjectShowcase: React.FC<{ project: ProjectData }> = ({ project })
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-md border-2 border-primary bg-primary/10 px-4 py-2.5 font-mono text-sm font-bold text-primary transition-all hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_22px_-6px_var(--primary)]"
             >
-              live demo <ArrowUpRight className="h-4 w-4" />
+              {t("liveDemo")} <ArrowUpRight className="rtl-flip h-4 w-4" />
             </a>
           )}
           {project.links.github && project.links.github.includes("http") && (
@@ -102,22 +98,22 @@ export const ProjectShowcase: React.FC<{ project: ProjectData }> = ({ project })
               className="inline-flex items-center gap-2 rounded-md border border-border bg-background/40 px-4 py-2.5 font-mono text-sm text-foreground backdrop-blur-sm transition-colors hover:border-primary hover:text-primary"
             >
               <GithubLogo className="h-4 w-4" />
-              source
+              {t("source")}
             </a>
           )}
         </div>
 
         {/* Quick summary */}
         <div className="mt-20">
-          <Eyebrow cmd="head summary.md" />
+          <Eyebrow cmd={t("summaryCmd")} />
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight">
-            Quick summary
+            {t("quickSummary")}
           </h2>
 
           <div className="mt-8">
             {summary.map((row) => (
               <div
-                key={row.label}
+                key={row.row.title}
                 className="grid gap-3 border-t border-border py-8 sm:grid-cols-[8rem_1fr] sm:gap-8"
               >
                 <h3 className="font-mono text-xs uppercase tracking-widest text-primary">
@@ -125,10 +121,10 @@ export const ProjectShowcase: React.FC<{ project: ProjectData }> = ({ project })
                 </h3>
                 <div>
                   <h4 className="font-display text-lg font-semibold tracking-tight">
-                    {row.title}
+                    {row.row.title}
                   </h4>
                   <p className="mt-2 font-mono text-sm leading-relaxed text-muted-foreground">
-                    {row.detailed}
+                    {row.row.detailed}
                   </p>
                 </div>
               </div>
@@ -139,9 +135,9 @@ export const ProjectShowcase: React.FC<{ project: ProjectData }> = ({ project })
 
         {/* Key features */}
         <div className="mt-20">
-          <Eyebrow cmd="cat features.txt" />
+          <Eyebrow cmd={t("featuresCmd")} />
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight">
-            Key features
+            {t("keyFeatures")}
           </h2>
           <ul className="mt-8 border-t border-border">
             {project.keyFeatures.map((feature) => (
@@ -162,7 +158,7 @@ export const ProjectShowcase: React.FC<{ project: ProjectData }> = ({ project })
             href="/projects"
             className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
           >
-            back to projects <ArrowRight className="h-4 w-4" />
+            {t("backToProjects")} <ArrowRight className="rtl-flip h-4 w-4" />
           </Link>
         </div>
       </div>

@@ -1,45 +1,48 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { SectionHeading } from "@/features/home/components/section-heading";
 import { Reveal } from "@/features/home/components/reveal";
 
-const categories: { label: string; techs: { name: string; color: string }[] }[] = [
-  {
-    label: "primary",
-    techs: [
-      { name: "Python", color: "#3776ab" },
-      { name: "TypeScript", color: "#3178c6" },
-    ],
-  },
-  {
-    label: "frontend",
-    techs: [
-      { name: "Next.js", color: "#9ca3af" },
-      { name: "React", color: "#61dafb" },
-    ],
-  },
-  {
-    label: "backend",
-    techs: [
-      { name: "FastAPI", color: "#009688" },
-      { name: "PostgreSQL", color: "#336791" },
-    ],
-  },
-  {
-    label: "tools & devops",
-    techs: [
-      { name: "Docker", color: "#2496ed" },
-      { name: "Linux", color: "#fcc624" },
-    ],
-  },
-];
-
 export default function StackSection() {
+  const t = useTranslations("home.stack");
+
+  const categories: { label: string; techs: { name: string; color: string }[] }[] = [
+    {
+      label: t("primary"),
+      techs: [
+        { name: "Python", color: "#3776ab" },
+        { name: "TypeScript", color: "#3178c6" },
+      ],
+    },
+    {
+      label: t("frontend"),
+      techs: [
+        { name: "Next.js", color: "#9ca3af" },
+        { name: "React", color: "#61dafb" },
+      ],
+    },
+    {
+      label: t("backend"),
+      techs: [
+        { name: "FastAPI", color: "#009688" },
+        { name: "PostgreSQL", color: "#336791" },
+      ],
+    },
+    {
+      label: t("toolsDevops"),
+      techs: [
+        { name: "Docker", color: "#2496ed" },
+        { name: "Linux", color: "#fcc624" },
+      ],
+    },
+  ];
+
   return (
     <section id="stack" className="scroll-mt-24 py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <Reveal>
-          <SectionHeading cmd="which stack" title="The tools I reach for." />
+          <SectionHeading cmd={t("cmd")} title={t("title")} />
 
           <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((category) => (
