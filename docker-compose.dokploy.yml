@@ -1,0 +1,42 @@
+# Dokploy compose for the portfoblog site — consumed as a PRE-BUILT image.
+#
+# The image is built on the dev machine (./deploy.sh), shipped with
+# `docker save | scp | docker load`, and this service just runs it.
+# NO build on the VPS, NO registry, NO pull.
+#
+# Per deploy (dev machine):
+#   ./deploy.sh                       # builds, tags :prod, writes /tmp/portfoblog.tar.gz
+#   scp /tmp/portfoblog.tar.gz root@<VPS_IP>:/tmp/
+#   ssh root@<VPS_IP> 'gunzip -c /tmp/portfoblog.tar.gz | docker load'
+#   Dokploy -> this service -> Deploy
+#
+# Routing/TLS: Dokploy -> Domains tab -> service `app`, port `3000`.
+
+services:
+  app:
+    image: portfoblog:prod
+    pull_policy: never # image ships via docker load, never from a registry
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      # Read at runtime by the Next.js server (sitemap/robots/metadata).
+      # Also baked into the client bundle by deploy.sh at build time.
+      NEXT_PUBLIC_SITE_URL: https://parhamforati.com
+    expose:
+      - "3000"
+    healthcheck:
+      # busybox wget ships with node:alpine; the app has no /health route, so
+      # probe a prerendered page instead.
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/en"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true

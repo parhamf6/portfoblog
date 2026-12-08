@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import BlogIndex from "@/features/blog/main-page";
-import { PageTransition } from "@/components/global/page-transition";
+import { localeAlternates } from "@/lib/metadata";
 
-export default function BlogPage(){
-    return(
-        <BlogIndex />
-    )
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return localeAlternates("/blogs", locale);
+}
+
+export default function BlogPage() {
+  return <BlogIndex />;
 }
